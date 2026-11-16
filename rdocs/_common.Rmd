@@ -1,0 +1,118 @@
+```{r setup, include=F}
+# Rendered by run_all.sh into results/analysis_report.md (and a local preview, results/analysis_report.html):
+#   rmarkdown::render("rdocs/analysis_report.Rmd", output_dir = "results")
+# The figures are files in plots/ and results/stimuli/ (written by the scripts), linked from the report.
+
+rm(list = ls(all.names = TRUE)) #will clear all objects, including hidden objects.
+gc() #free up memory and report the memory usage.
+
+# echo = TRUE shows the code; the report is meant to be read for its numbers, so it is off. Figures are not drawn
+# by the chunks: the scripts save them to plots/ and the report links them.
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE, fig.keep = "none")
+options(width = 3000)
+
+library(dplyr)
+library(tidyr)
+library(readr)
+library(ggplot2)
+library(knitr)         # kable
+
+# The repository root: the first folder above the report that holds rscripts/00_paths.R.
+# Objects go into the knit environment (not the global one), so the report also renders in a clean session.
+root <- normalizePath(getwd())
+while (!file.exists(file.path(root, "rscripts", "00_paths.R")) && dirname(root) != root) root <- dirname(root)
+src <- function(f) source(file.path(root, "rscripts", f), local = knitr::knit_global())
+src("00_paths.R")      # proj_dir, res_dir, r_out_dir, stim_dir, plot_dir, data_label, data_final
+src("01_data.R")       # screen, ratings, scores, lmeans, quest, session_counts, conf*, added_rule, *_planned, labels
+src("02_figures.R")    # figs, fig_captions, fig_dims, fig_data (also re-saves the figures)
+src("03_models.R")     # m1, m1_ds, m3, m2, m2_ds, m_beta, m_ordbeta, tab_*, model_notes (cached fits)
+src("04_sample.R")     # tab_flow, tab_deviation, tab_participants_wide, tab_reliability, tab_validity, tab_expertise,
+                       # sample_text
+```
+
+```{r helpers}
+is_interim <- !data_final                           # set in rscripts/00_paths.R
+
+# --- number formatting for the prose ---
+f1  <- function(x, d = 1) formatC(x, format = "f", digits = d)
+fs1 <- function(x, d = 1) sprintf(paste0("%+.", d, "f"), x)          # signed
+ci_txt <- function(lo, hi, d = 1) sprintf("[%s, %s]", f1(lo, d), f1(hi, d))
+p_txt  <- function(p) ifelse(p < 0.001, "< 0.001", paste("=", formatC(p, format = "f", digits = 3)))
+pct_txt <- function(x, d = 0) paste0(f1(100 * x, d), "%")
+of_n   <- function(k, n) if (k == n) sprintf("all %d", n) else sprintf("%d of %d", k, n)
+sig    <- function(p) ifelse(p < 0.05, "significant", "not significant")
+and_list <- function(x) if (length(x) <= 1) x else paste(paste(x[-length(x)], collapse = ", "), "and", x[length(x)])
+n_lis  <- function(k) n_noun(k, "listener")                         # "1 listener", "2 listeners" (04_sample.R)
+cap_plus <- function(caption, extra) if (nzchar(extra)) paste(caption, extra) else caption
+
+# --- short keys for conditions, so the inline code stays readable ---
+cond_key <- c(R = "reference", P = "proposed_crm_v2", Z = "zhu2022", A = "a2b_btpab",
+              C = "anchor_foa_cardioid", L = "anchor_lp3500")
+ck  <- function(x) unname(ifelse(x %in% names(cond_key), cond_key[x], x))
+lc  <- function(x) as.character(label_cond(ck(x)))
+cmp <- function(other) paste("proposed_crm_v2 vs", ck(other))
+cmp_label <- function(comparison) paste("CRM-v2 vs", label_cond(sub("^proposed_crm_v2 vs ", "", comparison)))
+ds_short  <- c(zhu = "Zhu", marco = "3D-MARCo")
+clip_word <- function(x) as.character(label_clip(x))   # clip label as text, for the prose
+
+# caption note for a table with a Python test whose W or p changed with exact ties (float_ties, 01_data.R)
+# only the ties that change what the tables show: W, or p at the printed precision
+float_ties <- float_ties[float_ties$W != float_ties$W_python | fmt_p(float_ties$p) != fmt_p(float_ties$p_python), ]
+float_tie_note <- function(tables) {
+  ft <- float_ties[float_ties$table %in% tables, ]
+  if (!nrow(ft)) return("")
+  p_changed <- fmt_p(ft$p) != fmt_p(ft$p_python)
+  items <- sprintf("W = %g%s for %s, %s%s", ft$W_python, ifelse(p_changed, paste(" and p =", fmt_p(ft$p_python)), ""),
+                   ds_short[ft$dataset], cmp_label(ft$comparison),
+                   if (length(tables) > 1) paste0(" (", ft$table, ")") else "")
+  paste0("The Python output has ", and_list(items), ". The scripts hold listener means as floating-point numbers, ",
+         "so two listeners whose differences are the same size can get separate ranks when the values differ in the ",
+         "last digits. Here they are tied", if (any(p_changed)) "." else "; p does not change.")
+}
+# the Python test tables of analysis_report.Rmd whose captions carry float_tie_note(), and how many notes there are
+tie_note_tables <- list(deviation = c("planned", "final"), confirmatory = "final", strict = "strict", wired = "wired")
+n_tie_notes <- sum(vapply(tie_note_tables, function(t) nzchar(float_tie_note(t)), TRUE))
+
+kb <- function(x, caption = NULL, digits = 1, ...) kable(x, format = "pipe", caption = caption, digits = digits, ...)
+# the same, with the dataset as the first column; x must already be sorted by dataset
+kb_ds <- function(x, dataset, caption = NULL, digits = 1) {
+  kb(bind_cols(tibble(Dataset = as.character(label_ds(dataset))), x), caption = caption, digits = digits)
+}
+# a check that failed, as a quoted bold line
+check_fail <- function(txt) paste0("\n\n> **Check:** ", txt, "\n\n")
+
+# a figure file, linked from the report (results/analysis_report.md): plots/ is one level up, results/stimuli/ below
+show_fig <- function(path, caption = NULL) {
+  if (!file.exists(path)) { cat("\n\n*Figure file missing:*", basename(path), "\n\n"); return(invisible()) }
+  rel <- sub(paste0("^", proj_dir, "/"), "", normalizePath(path))
+  link <- if (startsWith(rel, "results/")) sub("^results/", "", rel) else file.path("..", rel)
+  cat(sprintf("\n\n![%s](%s)\n\n", basename(path), link))
+  if (!is.null(caption)) cat("*", caption, "*\n\n", sep = "")
+}
+
+# --- per-listener paired differences (proposed minus other), the unit of the confirmatory tests ---
+pdiff <- fig_data$diff_points %>%
+  group_by(dataset = as.character(dataset), other = as.character(other)) %>%
+  summarise(median_ci(diff), mean = mean(diff), n_pos = sum(diff > 0), n_neg = sum(diff < 0),
+            n_tie = sum(diff == 0), .groups = "drop")
+pd  <- function(ds, other, col) pdiff[[col]][pdiff$dataset == ds & pdiff$other == ck(other)]
+wil <- function(ds, other, col, tab = conf) tab[[col]][tab$dataset == ds & tab$comparison == cmp(other)]
+m1c <- function(ds, other, col) tab_contrasts[[col]][tab_contrasts$dataset == ds & tab_contrasts$comparison == cmp(other)]
+# proposed vs cardioid: model-based (M2 pooled or M2_ds) and the listener-mean Wilcoxon
+m2c <- function(ds, col, model = "M2_ds")
+  tab_contrasts_cardioid[[col]][tab_contrasts_cardioid$dataset == ds & tab_contrasts_cardioid$model == model]
+cw  <- function(ds, col) tab_cardioid_wilcoxon[[col]][tab_cardioid_wilcoxon$dataset == ds]
+sv  <- function(model, ds, other, col) sens(model, ds, ck(other), col)    # sensitivity models (03_models.R)
+
+# --- descriptive statistics of the listener means (BS.1534-3: median/IQR and mean with t-based 95% CI) ---
+# The analysis plan specified a percentile bootstrap CI for the means; Python's summary.csv has it, shown alongside.
+py_summary <- read_csv(file.path(res_dir, "summary.csv"), show_col_types = FALSE) %>%
+  filter(criterion == "overall") %>%
+  transmute(dataset = factor(dataset, ds_levels), condition = factor(stimulus, cond_levels), boot_lo = ci95_lo, boot_hi = ci95_hi)
+desc_tab <- lmeans %>%
+  group_by(dataset, condition) %>%
+  summarise(median = median(score), q1 = q1(score), q3 = q3(score), mean_ci(score), .groups = "drop") %>%
+  left_join(py_summary, by = c("dataset", "condition"))
+ci_t_vs_boot <- with(desc_tab, max(abs(c(round(lo, 1) - round(boot_lo, 1), round(hi, 1) - round(boot_hi, 1)))))   # as printed
+dv <- function(ds, cond, col = "mean") desc_tab[[col]][desc_tab$dataset == ds & desc_tab$condition == ck(cond)]
+```

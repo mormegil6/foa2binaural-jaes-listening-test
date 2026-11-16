@@ -1,0 +1,884 @@
+[
+ {
+  "role": "test",
+  "page_id": "overall_zhu__zhu_001",
+  "dataset": "zhu",
+  "clip": "zhu_001",
+  "clip_name": "Zhu 001",
+  "stimuli": {
+   "reference": {
+    "file": "audio/8943814cbb685a1a.wav",
+    "rendered_as": "Zhu 001 - reference (KU100 or Zhu head).wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 8.7,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -4.84
+   },
+   "proposed_crm_v2": {
+    "file": "audio/cd348996a59dc391.wav",
+    "rendered_as": "Zhu 001 - proposed CRM v2.wav",
+    "lag_samples": 87,
+    "polarity_flipped": true,
+    "gain_db": 4.0,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -4.99
+   },
+   "zhu2022": {
+    "file": "audio/32b1c4a4f76c31b7.wav",
+    "rendered_as": "Zhu 001 - Zhu 2022 (retrained).wav",
+    "lag_samples": 3,
+    "polarity_flipped": false,
+    "gain_db": 8.2,
+    "lufs_final": -23.1,
+    "true_peak_dbfs": -5.62
+   },
+   "a2b_btpab": {
+    "file": "audio/08119b904fe3076c.wav",
+    "rendered_as": "Zhu 001 - A2B btpab.wav",
+    "lag_samples": 2,
+    "polarity_flipped": false,
+    "gain_db": 8.1,
+    "lufs_final": -23.1,
+    "true_peak_dbfs": -5.49
+   },
+   "anchor_lp3500": {
+    "file": "audio/e2ebce79557c73fd.wav",
+    "rendered_as": "Zhu 001 - anchor LP 3.5 kHz.wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 8.8,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -5.04
+   },
+   "anchor_foa_cardioid": {
+    "file": "audio/ae07557743131071.wav",
+    "rendered_as": "Zhu 001 - anchor FOA cardioids.wav",
+    "lag_samples": 87,
+    "polarity_flipped": true,
+    "gain_db": 8.1,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -4.23
+   }
+  }
+ },
+ {
+  "role": "test",
+  "page_id": "overall_zhu__zhu_002",
+  "dataset": "zhu",
+  "clip": "zhu_002",
+  "clip_name": "Zhu 002",
+  "stimuli": {
+   "reference": {
+    "file": "audio/30fc93e2ccc95c48.wav",
+    "rendered_as": "Zhu 002 - reference (KU100 or Zhu head).wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 13.2,
+    "lufs_final": -23.1,
+    "true_peak_dbfs": -9.08
+   },
+   "proposed_crm_v2": {
+    "file": "audio/45c45a689aa36e9e.wav",
+    "rendered_as": "Zhu 002 - proposed CRM v2.wav",
+    "lag_samples": 87,
+    "polarity_flipped": true,
+    "gain_db": 15.9,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -11.99
+   },
+   "zhu2022": {
+    "file": "audio/c154100982c8f09b.wav",
+    "rendered_as": "Zhu 002 - Zhu 2022 (retrained).wav",
+    "lag_samples": 3,
+    "polarity_flipped": false,
+    "gain_db": 13.2,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -9.97
+   },
+   "a2b_btpab": {
+    "file": "audio/d29615fc74e7e08d.wav",
+    "rendered_as": "Zhu 002 - A2B btpab.wav",
+    "lag_samples": 2,
+    "polarity_flipped": false,
+    "gain_db": 12.5,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -9.36
+   },
+   "anchor_lp3500": {
+    "file": "audio/b453ac6ff6d688b8.wav",
+    "rendered_as": "Zhu 002 - anchor LP 3.5 kHz.wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 13.4,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -9.75
+   },
+   "anchor_foa_cardioid": {
+    "file": "audio/11160405a7006836.wav",
+    "rendered_as": "Zhu 002 - anchor FOA cardioids.wav",
+    "lag_samples": 87,
+    "polarity_flipped": true,
+    "gain_db": 8.1,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -8.91
+   }
+  }
+ },
+ {
+  "role": "test",
+  "page_id": "overall_zhu__zhu_003",
+  "dataset": "zhu",
+  "clip": "zhu_003",
+  "clip_name": "Zhu 003",
+  "stimuli": {
+   "reference": {
+    "file": "audio/2fc58118d2761aa2.wav",
+    "rendered_as": "Zhu 003 - reference (KU100 or Zhu head).wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 18.1,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -11.13
+   },
+   "proposed_crm_v2": {
+    "file": "audio/1be237c15ad0e88d.wav",
+    "rendered_as": "Zhu 003 - proposed CRM v2.wav",
+    "lag_samples": 88,
+    "polarity_flipped": true,
+    "gain_db": 16.9,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -10.72
+   },
+   "zhu2022": {
+    "file": "audio/5f023a067c078373.wav",
+    "rendered_as": "Zhu 003 - Zhu 2022 (retrained).wav",
+    "lag_samples": 4,
+    "polarity_flipped": false,
+    "gain_db": 19.9,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -11.68
+   },
+   "a2b_btpab": {
+    "file": "audio/146319e11275a31b.wav",
+    "rendered_as": "Zhu 003 - A2B btpab.wav",
+    "lag_samples": 3,
+    "polarity_flipped": false,
+    "gain_db": 18.9,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -10.8
+   },
+   "anchor_lp3500": {
+    "file": "audio/d6037f5d766b359c.wav",
+    "rendered_as": "Zhu 003 - anchor LP 3.5 kHz.wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 18.2,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -11.17
+   },
+   "anchor_foa_cardioid": {
+    "file": "audio/c6d47b48abcf93ae.wav",
+    "rendered_as": "Zhu 003 - anchor FOA cardioids.wav",
+    "lag_samples": 88,
+    "polarity_flipped": true,
+    "gain_db": 11.9,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -11.31
+   }
+  }
+ },
+ {
+  "role": "test",
+  "page_id": "overall_zhu__zhu_004",
+  "dataset": "zhu",
+  "clip": "zhu_004",
+  "clip_name": "Zhu 004",
+  "stimuli": {
+   "reference": {
+    "file": "audio/e97671b4a04b13fc.wav",
+    "rendered_as": "Zhu 004 - reference (KU100 or Zhu head).wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 0.0,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -2.97
+   },
+   "proposed_crm_v2": {
+    "file": "audio/d5f8fededbdfd321.wav",
+    "rendered_as": "Zhu 004 - proposed CRM v2.wav",
+    "lag_samples": 93,
+    "polarity_flipped": true,
+    "gain_db": 0.8,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -4.05
+   },
+   "zhu2022": {
+    "file": "audio/62a5c8edf24f0583.wav",
+    "rendered_as": "Zhu 004 - Zhu 2022 (retrained).wav",
+    "lag_samples": 9,
+    "polarity_flipped": false,
+    "gain_db": 1.3,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -4.79
+   },
+   "a2b_btpab": {
+    "file": "audio/9360b0ce985982d8.wav",
+    "rendered_as": "Zhu 004 - A2B btpab.wav",
+    "lag_samples": 8,
+    "polarity_flipped": false,
+    "gain_db": 0.2,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -2.77
+   },
+   "anchor_lp3500": {
+    "file": "audio/07efe78001f4860a.wav",
+    "rendered_as": "Zhu 004 - anchor LP 3.5 kHz.wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 0.6,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -2.66
+   },
+   "anchor_foa_cardioid": {
+    "file": "audio/0b6aa2400f6899d0.wav",
+    "rendered_as": "Zhu 004 - anchor FOA cardioids.wav",
+    "lag_samples": 93,
+    "polarity_flipped": true,
+    "gain_db": -2.9,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -5.4
+   }
+  }
+ },
+ {
+  "role": "test",
+  "page_id": "overall_zhu__zhu_005",
+  "dataset": "zhu",
+  "clip": "zhu_005",
+  "clip_name": "Zhu 005",
+  "stimuli": {
+   "reference": {
+    "file": "audio/bbfacc511e95e59c.wav",
+    "rendered_as": "Zhu 005 - reference (KU100 or Zhu head).wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 1.0,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -3.36
+   },
+   "proposed_crm_v2": {
+    "file": "audio/f641d01586029da1.wav",
+    "rendered_as": "Zhu 005 - proposed CRM v2.wav",
+    "lag_samples": 78,
+    "polarity_flipped": true,
+    "gain_db": 0.8,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -4.54
+   },
+   "zhu2022": {
+    "file": "audio/e506178ecd4ff190.wav",
+    "rendered_as": "Zhu 005 - Zhu 2022 (retrained).wav",
+    "lag_samples": -6,
+    "polarity_flipped": false,
+    "gain_db": 1.7,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -5.14
+   },
+   "a2b_btpab": {
+    "file": "audio/535ab400ebbff3a4.wav",
+    "rendered_as": "Zhu 005 - A2B btpab.wav",
+    "lag_samples": -7,
+    "polarity_flipped": false,
+    "gain_db": 1.0,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -2.43
+   },
+   "anchor_lp3500": {
+    "file": "audio/95ebecd4bf9e5030.wav",
+    "rendered_as": "Zhu 005 - anchor LP 3.5 kHz.wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 1.3,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -4.14
+   },
+   "anchor_foa_cardioid": {
+    "file": "audio/8babce69d41c80ce.wav",
+    "rendered_as": "Zhu 005 - anchor FOA cardioids.wav",
+    "lag_samples": 78,
+    "polarity_flipped": true,
+    "gain_db": -1.5,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -4.64
+   }
+  }
+ },
+ {
+  "role": "test",
+  "page_id": "overall_zhu__zhu_006",
+  "dataset": "zhu",
+  "clip": "zhu_006",
+  "clip_name": "Zhu 006",
+  "stimuli": {
+   "reference": {
+    "file": "audio/9cd4dffa200464d1.wav",
+    "rendered_as": "Zhu 006 - reference (KU100 or Zhu head).wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 1.4,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -4.28
+   },
+   "proposed_crm_v2": {
+    "file": "audio/5aa5190ed723e149.wav",
+    "rendered_as": "Zhu 006 - proposed CRM v2.wav",
+    "lag_samples": 94,
+    "polarity_flipped": true,
+    "gain_db": 0.6,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -4.98
+   },
+   "zhu2022": {
+    "file": "audio/f263bf70fef0cea6.wav",
+    "rendered_as": "Zhu 006 - Zhu 2022 (retrained).wav",
+    "lag_samples": 10,
+    "polarity_flipped": false,
+    "gain_db": 2.1,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -4.21
+   },
+   "a2b_btpab": {
+    "file": "audio/bf717a5ae6068e21.wav",
+    "rendered_as": "Zhu 006 - A2B btpab.wav",
+    "lag_samples": 9,
+    "polarity_flipped": false,
+    "gain_db": 1.3,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -3.42
+   },
+   "anchor_lp3500": {
+    "file": "audio/d29bebf4c8ffe8ad.wav",
+    "rendered_as": "Zhu 006 - anchor LP 3.5 kHz.wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 1.7,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -4.31
+   },
+   "anchor_foa_cardioid": {
+    "file": "audio/fdf1a581c3fd668c.wav",
+    "rendered_as": "Zhu 006 - anchor FOA cardioids.wav",
+    "lag_samples": 94,
+    "polarity_flipped": true,
+    "gain_db": -1.5,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -4.67
+   }
+  }
+ },
+ {
+  "role": "test",
+  "page_id": "overall_marco__kwartet_1",
+  "dataset": "marco",
+  "clip": "kwartet_1",
+  "clip_name": "3D-MARCo Kwartet 1",
+  "stimuli": {
+   "reference": {
+    "file": "audio/724d29b56554ca95.wav",
+    "rendered_as": "3D-MARCo Kwartet 1 - reference (KU100 or Zhu head).wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": -4.2,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -9.34
+   },
+   "proposed_crm_v2": {
+    "file": "audio/cdc9322a951946ca.wav",
+    "rendered_as": "3D-MARCo Kwartet 1 - proposed CRM v2.wav",
+    "lag_samples": 56,
+    "polarity_flipped": false,
+    "gain_db": 2.4,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -8.52
+   },
+   "zhu2022": {
+    "file": "audio/c67c73c7c9e1bbfb.wav",
+    "rendered_as": "3D-MARCo Kwartet 1 - Zhu 2022 (retrained).wav",
+    "lag_samples": -28,
+    "polarity_flipped": true,
+    "gain_db": 9.3,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -9.42
+   },
+   "a2b_btpab": {
+    "file": "audio/e22d55183e23d1ef.wav",
+    "rendered_as": "3D-MARCo Kwartet 1 - A2B btpab.wav",
+    "lag_samples": -29,
+    "polarity_flipped": true,
+    "gain_db": 7.5,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -9.94
+   },
+   "anchor_lp3500": {
+    "file": "audio/50c2e7448aed412f.wav",
+    "rendered_as": "3D-MARCo Kwartet 1 - anchor LP 3.5 kHz.wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": -4.0,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -9.2
+   },
+   "anchor_foa_cardioid": {
+    "file": "audio/49aee2df5efe6373.wav",
+    "rendered_as": "3D-MARCo Kwartet 1 - anchor FOA cardioids.wav",
+    "lag_samples": 56,
+    "polarity_flipped": false,
+    "gain_db": 2.4,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -8.55
+   }
+  }
+ },
+ {
+  "role": "test",
+  "page_id": "overall_marco__trio_1",
+  "dataset": "marco",
+  "clip": "trio_1",
+  "clip_name": "3D-MARCo Trio 1",
+  "stimuli": {
+   "reference": {
+    "file": "audio/09c4922d174286e0.wav",
+    "rendered_as": "3D-MARCo Trio 1 - reference (KU100 or Zhu head).wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": -2.9,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -9.25
+   },
+   "proposed_crm_v2": {
+    "file": "audio/ea4c797c50da34ab.wav",
+    "rendered_as": "3D-MARCo Trio 1 - proposed CRM v2.wav",
+    "lag_samples": 56,
+    "polarity_flipped": false,
+    "gain_db": 4.2,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -8.32
+   },
+   "zhu2022": {
+    "file": "audio/47dd6e1713bba0aa.wav",
+    "rendered_as": "3D-MARCo Trio 1 - Zhu 2022 (retrained).wav",
+    "lag_samples": -28,
+    "polarity_flipped": true,
+    "gain_db": 11.0,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -9.16
+   },
+   "a2b_btpab": {
+    "file": "audio/7172337f5315aef6.wav",
+    "rendered_as": "3D-MARCo Trio 1 - A2B btpab.wav",
+    "lag_samples": -29,
+    "polarity_flipped": true,
+    "gain_db": 8.9,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -9.39
+   },
+   "anchor_lp3500": {
+    "file": "audio/5e86713a651dae50.wav",
+    "rendered_as": "3D-MARCo Trio 1 - anchor LP 3.5 kHz.wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": -2.9,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -9.34
+   },
+   "anchor_foa_cardioid": {
+    "file": "audio/bf7c8df06ca42aee.wav",
+    "rendered_as": "3D-MARCo Trio 1 - anchor FOA cardioids.wav",
+    "lag_samples": 56,
+    "polarity_flipped": false,
+    "gain_db": 4.3,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -9.56
+   }
+  }
+ },
+ {
+  "role": "test",
+  "page_id": "overall_marco__fortepian_1",
+  "dataset": "marco",
+  "clip": "fortepian_1",
+  "clip_name": "3D-MARCo Fortepian 1",
+  "stimuli": {
+   "reference": {
+    "file": "audio/ebc9054c28a6bad9.wav",
+    "rendered_as": "3D-MARCo Fortepian 1 - reference (KU100 or Zhu head).wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 0.3,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -11.08
+   },
+   "proposed_crm_v2": {
+    "file": "audio/ac49bb42ab6dac84.wav",
+    "rendered_as": "3D-MARCo Fortepian 1 - proposed CRM v2.wav",
+    "lag_samples": 62,
+    "polarity_flipped": false,
+    "gain_db": 6.5,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -11.05
+   },
+   "zhu2022": {
+    "file": "audio/374090c0d634d1a3.wav",
+    "rendered_as": "3D-MARCo Fortepian 1 - Zhu 2022 (retrained).wav",
+    "lag_samples": -22,
+    "polarity_flipped": true,
+    "gain_db": 13.4,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -10.21
+   },
+   "a2b_btpab": {
+    "file": "audio/001905ac9bfe7488.wav",
+    "rendered_as": "3D-MARCo Fortepian 1 - A2B btpab.wav",
+    "lag_samples": -23,
+    "polarity_flipped": true,
+    "gain_db": 10.7,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -10.63
+   },
+   "anchor_lp3500": {
+    "file": "audio/8043710258e029bc.wav",
+    "rendered_as": "3D-MARCo Fortepian 1 - anchor LP 3.5 kHz.wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 0.3,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -11.19
+   },
+   "anchor_foa_cardioid": {
+    "file": "audio/471ff677db7f6264.wav",
+    "rendered_as": "3D-MARCo Fortepian 1 - anchor FOA cardioids.wav",
+    "lag_samples": 62,
+    "polarity_flipped": false,
+    "gain_db": 6.5,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -10.96
+   }
+  }
+ },
+ {
+  "role": "test",
+  "page_id": "overall_marco__acappella_1",
+  "dataset": "marco",
+  "clip": "acappella_1",
+  "clip_name": "3D-MARCo A cappella 1",
+  "stimuli": {
+   "reference": {
+    "file": "audio/387ed29e2ed7b8a1.wav",
+    "rendered_as": "3D-MARCo A cappella 1 - reference (KU100 or Zhu head).wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 9.8,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -9.89
+   },
+   "proposed_crm_v2": {
+    "file": "audio/9fcc20481a0ff776.wav",
+    "rendered_as": "3D-MARCo A cappella 1 - proposed CRM v2.wav",
+    "lag_samples": 14,
+    "polarity_flipped": false,
+    "gain_db": 20.1,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -9.66
+   },
+   "zhu2022": {
+    "file": "audio/fd3e4aea800eeea3.wav",
+    "rendered_as": "3D-MARCo A cappella 1 - Zhu 2022 (retrained).wav",
+    "lag_samples": -70,
+    "polarity_flipped": true,
+    "gain_db": 23.5,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -10.49
+   },
+   "a2b_btpab": {
+    "file": "audio/0e85d05fafab004e.wav",
+    "rendered_as": "3D-MARCo A cappella 1 - A2B btpab.wav",
+    "lag_samples": -71,
+    "polarity_flipped": true,
+    "gain_db": 19.9,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -11.09
+   },
+   "anchor_lp3500": {
+    "file": "audio/078c2f0e93cd59c7.wav",
+    "rendered_as": "3D-MARCo A cappella 1 - anchor LP 3.5 kHz.wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 9.9,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -10.11
+   },
+   "anchor_foa_cardioid": {
+    "file": "audio/5f626b3ccc16223d.wav",
+    "rendered_as": "3D-MARCo A cappella 1 - anchor FOA cardioids.wav",
+    "lag_samples": 14,
+    "polarity_flipped": false,
+    "gain_db": 17.4,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -10.15
+   }
+  }
+ },
+ {
+  "role": "test",
+  "page_id": "overall_marco__mowa_m60",
+  "dataset": "marco",
+  "clip": "mowa_m60",
+  "clip_name": "3D-MARCo Mowa -60° 1",
+  "stimuli": {
+   "reference": {
+    "file": "audio/7289ef5133656dca.wav",
+    "rendered_as": "3D-MARCo Mowa -60° 1 - reference (KU100 or Zhu head).wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 10.4,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -4.77
+   },
+   "proposed_crm_v2": {
+    "file": "audio/43b6ded8be11ccdc.wav",
+    "rendered_as": "3D-MARCo Mowa -60° 1 - proposed CRM v2.wav",
+    "lag_samples": 18,
+    "polarity_flipped": false,
+    "gain_db": 17.8,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -2.82
+   },
+   "zhu2022": {
+    "file": "audio/822f86f10f488154.wav",
+    "rendered_as": "3D-MARCo Mowa -60° 1 - Zhu 2022 (retrained).wav",
+    "lag_samples": -66,
+    "polarity_flipped": true,
+    "gain_db": 22.5,
+    "lufs_final": -23.1,
+    "true_peak_dbfs": -6.72
+   },
+   "a2b_btpab": {
+    "file": "audio/23f3316a6daa0679.wav",
+    "rendered_as": "3D-MARCo Mowa -60° 1 - A2B btpab.wav",
+    "lag_samples": -67,
+    "polarity_flipped": true,
+    "gain_db": 20.8,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -7.51
+   },
+   "anchor_lp3500": {
+    "file": "audio/f4d916cb5e26efc7.wav",
+    "rendered_as": "3D-MARCo Mowa -60° 1 - anchor LP 3.5 kHz.wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 10.6,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -4.69
+   },
+   "anchor_foa_cardioid": {
+    "file": "audio/76de51638d459589.wav",
+    "rendered_as": "3D-MARCo Mowa -60° 1 - anchor FOA cardioids.wav",
+    "lag_samples": 18,
+    "polarity_flipped": false,
+    "gain_db": 16.6,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -5.01
+   }
+  }
+ },
+ {
+  "role": "test",
+  "page_id": "overall_marco__kongi_m30",
+  "dataset": "marco",
+  "clip": "kongi_m30",
+  "clip_name": "3D-MARCo Kongi -30° 1",
+  "stimuli": {
+   "reference": {
+    "file": "audio/60fcde90332548d3.wav",
+    "rendered_as": "3D-MARCo Kongi -30° 1 - reference (KU100 or Zhu head).wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 2.5,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -7.41
+   },
+   "proposed_crm_v2": {
+    "file": "audio/bbb1382caa8fc860.wav",
+    "rendered_as": "3D-MARCo Kongi -30° 1 - proposed CRM v2.wav",
+    "lag_samples": 30,
+    "polarity_flipped": false,
+    "gain_db": 6.9,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -9.99
+   },
+   "zhu2022": {
+    "file": "audio/cbcdfe90cf641c91.wav",
+    "rendered_as": "3D-MARCo Kongi -30° 1 - Zhu 2022 (retrained).wav",
+    "lag_samples": -54,
+    "polarity_flipped": true,
+    "gain_db": 12.9,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -10.34
+   },
+   "a2b_btpab": {
+    "file": "audio/4c3416410ccb20ef.wav",
+    "rendered_as": "3D-MARCo Kongi -30° 1 - A2B btpab.wav",
+    "lag_samples": -55,
+    "polarity_flipped": true,
+    "gain_db": 12.5,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -10.3
+   },
+   "anchor_lp3500": {
+    "file": "audio/2912caa4f4909bd8.wav",
+    "rendered_as": "3D-MARCo Kongi -30° 1 - anchor LP 3.5 kHz.wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 2.5,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -7.6
+   },
+   "anchor_foa_cardioid": {
+    "file": "audio/b95844fe212e0e50.wav",
+    "rendered_as": "3D-MARCo Kongi -30° 1 - anchor FOA cardioids.wav",
+    "lag_samples": 30,
+    "polarity_flipped": false,
+    "gain_db": 7.2,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -8.67
+   }
+  }
+ },
+ {
+  "role": "training",
+  "page_id": "training_1",
+  "dataset": "zhu",
+  "clip": "zhu_009",
+  "clip_name": "Zhu 009",
+  "stimuli": {
+   "reference": {
+    "file": "audio/16d2bba3de195422.wav",
+    "rendered_as": "Zhu 009 - reference (KU100 or Zhu head).wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": -2.0,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -5.25
+   },
+   "proposed_crm_v2": {
+    "file": "audio/abb0f0062a024143.wav",
+    "rendered_as": "Zhu 009 - proposed CRM v2.wav",
+    "lag_samples": 77,
+    "polarity_flipped": true,
+    "gain_db": -1.1,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -6.42
+   },
+   "zhu2022": {
+    "file": "audio/b90e2a52464de9e4.wav",
+    "rendered_as": "Zhu 009 - Zhu 2022 (retrained).wav",
+    "lag_samples": -7,
+    "polarity_flipped": false,
+    "gain_db": -0.7,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -7.04
+   },
+   "a2b_btpab": {
+    "file": "audio/db33d0a7e1a78882.wav",
+    "rendered_as": "Zhu 009 - A2B btpab.wav",
+    "lag_samples": -8,
+    "polarity_flipped": false,
+    "gain_db": -1.8,
+    "lufs_final": -23.1,
+    "true_peak_dbfs": -4.89
+   },
+   "anchor_lp3500": {
+    "file": "audio/3476e3a586c78497.wav",
+    "rendered_as": "Zhu 009 - anchor LP 3.5 kHz.wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": -1.5,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -5.27
+   },
+   "anchor_foa_cardioid": {
+    "file": "audio/38b33f8bf8d67f4d.wav",
+    "rendered_as": "Zhu 009 - anchor FOA cardioids.wav",
+    "lag_samples": 77,
+    "polarity_flipped": true,
+    "gain_db": -5.6,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -8.36
+   }
+  }
+ },
+ {
+  "role": "training",
+  "page_id": "training_2",
+  "dataset": "marco",
+  "clip": "trio_trening",
+  "clip_name": "3D-MARCo Trio (trening)",
+  "stimuli": {
+   "reference": {
+    "file": "audio/586030b1ed5e4042.wav",
+    "rendered_as": "3D-MARCo Trio (trening) - reference (KU100 or Zhu head).wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 2.6,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -11.56
+   },
+   "proposed_crm_v2": {
+    "file": "audio/30d2c3da33033332.wav",
+    "rendered_as": "3D-MARCo Trio (trening) - proposed CRM v2.wav",
+    "lag_samples": 57,
+    "polarity_flipped": false,
+    "gain_db": 9.6,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -10.4
+   },
+   "zhu2022": {
+    "file": "audio/8712fb4e45c7a490.wav",
+    "rendered_as": "3D-MARCo Trio (trening) - Zhu 2022 (retrained).wav",
+    "lag_samples": -27,
+    "polarity_flipped": true,
+    "gain_db": 15.9,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -10.99
+   },
+   "a2b_btpab": {
+    "file": "audio/e392ce5cc7f34a00.wav",
+    "rendered_as": "3D-MARCo Trio (trening) - A2B btpab.wav",
+    "lag_samples": -28,
+    "polarity_flipped": true,
+    "gain_db": 13.3,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -11.98
+   },
+   "anchor_lp3500": {
+    "file": "audio/c914d87a7a656e5e.wav",
+    "rendered_as": "3D-MARCo Trio (trening) - anchor LP 3.5 kHz.wav",
+    "lag_samples": null,
+    "polarity_flipped": null,
+    "gain_db": 2.6,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -11.61
+   },
+   "anchor_foa_cardioid": {
+    "file": "audio/5eafdf6829fa3561.wav",
+    "rendered_as": "3D-MARCo Trio (trening) - anchor FOA cardioids.wav",
+    "lag_samples": 57,
+    "polarity_flipped": false,
+    "gain_db": 9.5,
+    "lufs_final": -23.0,
+    "true_peak_dbfs": -9.92
+   }
+  }
+ }
+]

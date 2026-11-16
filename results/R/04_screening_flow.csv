@@ -1,0 +1,10 @@
+stage,reason,n
+Received,Complete sessions received (researchers' test runs not counted),52
+Excluded,Failed the headphone check,1
+Excluded,"Spatial audio, virtual surround or head tracking switched on",1
+Excluded,Hidden reference below 90 on more than 20% of the test pages (confusions not counted),2
+Excluded,"Hidden reference below 10 on at least 50% of the test pages, confusions included (rule added to the analysis plan)",1
+Excluded,Excluded in total,5
+Kept,Kept for the analysis,47
+"Kept, flagged","Hidden reference below 90 on more than 15% of the test pages, confusions included (strict ITU-R BS.1534-3 limit)",9
+"Kept, flagged",Mean |repeat - original| above 20 points (repeated pages),2

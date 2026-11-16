@@ -1,0 +1,17 @@
+measure,value
+Listeners with repeated pages,47
+Listeners with both repeated pages,47
+"Rating pairs per listener (non-reference conditions), median",10
+Mean |repeat - original| per listener (points): median,13
+Mean |repeat - original| per listener (points): lower quartile,9.85
+Mean |repeat - original| per listener (points): upper quartile,15.6
+Mean |repeat - original| per listener (points): minimum,6.4
+Mean |repeat - original| per listener (points): maximum,22.9
+Listeners with mean |repeat - original| above 20 points,2
+"Mean signed difference repeat - original (points), mean over listeners",-2.35
+"Pearson r, original vs repeat means over listeners (10 page x condition cells)",0.99
+Per-listener Pearson r: median,0.79
+Per-listener Pearson r: lower quartile,0.73
+Per-listener Pearson r: upper quartile,0.89
+Per-listener Pearson r: minimum,0.24
+Listeners with undefined r (no variation in their ratings),0

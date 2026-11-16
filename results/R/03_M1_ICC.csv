@@ -1,0 +1,6 @@
+icc,meaning,value
+listener,Two ratings by the same listener (different system and clip),0.23327965320883465
+listener + listener x system,Two ratings by the same listener of the same system (different clips),0.3063918596953679
+clip,Two ratings of the same clip (different system and listener),0.049456181061556345
+clip + clip x system,Two ratings of the same clip and system (different listeners),0.16488194696942668
+all random effects,Adjusted ICC (performance::icc): random-effect variance over random + residual,0.47127380666479574

@@ -1,0 +1,340 @@
+---
+title: "FOA-to-binaural listening test (JAES): analysis report"
+output:
+  github_document:
+    toc: true
+    toc_depth: 2
+    number_sections: true
+    md_extensions: -implicit_figures-tex_math_single_backslash
+    html_preview: true
+---
+
+```{r common, child = "_common.Rmd"}
+```
+
+This report analyses the web MUSHRA test `r TEST_ID` for the JAES paper on FOA-to-binaural rendering (MUSHRA: listeners rate several versions of a sound against a reference; FOA: first-order Ambisonics). It uses the public data in `data/` (`r data_label`): `r sample_text$n_sessions` complete sessions, of which `r n_listeners` were kept. `r if (is_interim) sprintf("**This is an interim report: data collection runs until %s.** Every number below is computed from the data, so running run_all.sh again after the final export updates the whole text.", collection_end) else "These are the final data."`
+
+The primary analysis is the linear mixed model M1 (Section 4.2): it tests the four comparisons of the proposed method with Zhu U-Net and A2B and, unlike tests on listener means, also generalises over clips. Wilcoxon signed-rank tests on listener means (Section 4.3) give the same comparisons for these clips only. The analysis plan (`analysis/analysis_plan.md`) lists the Wilcoxon tests as confirmatory and M1 as exploratory; this report leads with M1, and the two give the same decisions (Section 4.2).
+
+Two Python scripts screen listeners and run the Wilcoxon tests. `analysis/analyze_results.py` follows the analysis plan. `analysis/analyze_with_added_rule.py` runs the same code with one screening rule added (Section 1.1). Every analysis in this report uses the sessions kept under the added rule. R reproduces the Python numbers`r if (nrow(float_ties)) sprintf(" (except that R ties equal listener differences exactly, which changes W%s in %s; see the table %s)", if (any(fmt_p(float_ties$p) != fmt_p(float_ties$p_python))) " and p" else "", n_noun(nrow(float_ties), "test"), if (n_tie_notes == 1) "note" else "notes") else ""` and adds the figures, mixed models, sample description and stimulus analysis.
+
+The public data hold no free-text answers. Rule 4 of the plan flags free-text answers that mention loudspeakers, spatial audio, surround or head tracking for a manual check; the authors read them in the private export. In the final data 2 sessions had such a mention, and neither described listening over loudspeakers or with spatial processing, so none was excluded on this ground. Technical details appear only as counts over all published sessions (browser family, Web Audio sample rate); the headphone model appears only as a derived note.
+
+
+# Main results {-}
+
+```{r main-results}
+main_tab <- conf %>%
+  mutate(other = sub("^proposed_crm_v2 vs ", "", comparison), ds = as.character(dataset)) %>%
+  rowwise() %>%
+  mutate(med = pd(ds, other, "median"), lo = pd(ds, other, "lo"), hi = pd(ds, other, "hi"),
+         higher = pd(ds, other, "n_pos")) %>%
+  ungroup()
+```
+
+`r sample_text$n_sessions` sessions, `r sample_text$n_kept` kept after screening (`r sample_text$n_excluded` excluded). Primary analysis: mixed model M1 on the page-level ratings, proposed method minus each baseline, Kenward-Roger df, Holm-corrected over the `r nrow(tab_contrasts)` contrasts. The Wilcoxon signed-rank tests on listener means (Holm over `r nrow(conf)` tests) reach the same decision for `r sum((tab_contrasts$p_holm < 0.05) == (tab_contrasts$wilcoxon_p_holm < 0.05))` of `r nrow(tab_contrasts)`. With the screening rules of the analysis plan alone, the Wilcoxon decision is the same for `r sum(tab_deviation$same_decision)` of `r nrow(tab_deviation)` tests (Section 1.1).
+
+```{r main-results-table}
+main_tab %>%
+  left_join(tab_contrasts %>% select(dataset, comparison, m1_est = estimate, m1_lo = ci95_lo, m1_hi = ci95_hi,
+                                     m1_p_holm = p_holm), by = c("dataset", "comparison")) %>%
+  transmute(Dataset = label_ds(dataset), Comparison = cmp_label(comparison),
+            `M1 estimate [95% CI]` = paste(fs1(m1_est), ci_txt(m1_lo, m1_hi)),
+            `M1 p (Holm)` = fmt_p(m1_p_holm),
+            `At 0.05` = sig(m1_p_holm),
+            `Listeners` = n,
+            `CRM-v2 rated higher` = sprintf("%d of %d", higher, n),
+            `Median difference [95% CI]` = paste(fs1(med), ci_txt(lo, hi)),
+            `Wilcoxon p (Holm)` = fmt_p(p_holm)) %>%
+  kb(caption = paste("Main results. Differences are proposed minus the baseline, in points on the 0-100 scale. M1: mixed",
+                     "model, generalises over listeners and clips; median difference and Wilcoxon test: listener means,",
+                     "for these clips."))
+```
+
+Listener means per condition are in Section 4.1, the mixed model in Section 4.2 (details in Appendix A3) and the Wilcoxon tests in Section 4.3.
+
+# Data and screening
+
+Sessions were completed between `r collection_dates[["first"]]` and `r collection_dates[["last"]]`. The data hold `r sample_text$n_sessions` complete sessions of `r TEST_ID` from `r sample_text$n_participant_codes` participant codes. Screening excluded `r sample_text$n_excluded` sessions and kept `r sample_text$n_kept`. Of these, `r sum(screen_planned$status == "excluded")` failed the plan's rules and `r n_added_rule_excl` more failed the added rule (Section 1.1).
+
+Two rules flag listeners without excluding them: the strict limit of ITU-R BS.1534-3 (the MUSHRA standard) on the hidden reference, the reference itself presented unlabelled among the versions on a page (`r sample_text$n_flag_strict` flagged, dropped in a robustness check) and a mean absolute repeat difference above `r MAX_REPEAT_DIFF` points (`r sample_text$n_flag_unreliable` flagged). Counts per reason can exceed the total because a session can fail more than one rule.
+
+```{r flow-table}
+tab_flow %>%
+  transmute(Stage = stage, Reason = reason, Sessions = n) %>%
+  kb(caption = sprintf("Screening flow (%s).", data_label))
+```
+
+## Deviation from the analysis plan
+
+```{r deviation}
+pct_share <- 100 * added_rule$min_share
+n_planned_kept <- sum(screen_planned$status == "kept")
+n_same_dev <- sum(tab_deviation$same_decision)
+```
+
+**Added rule.** A session is excluded if its hidden reference is rated below `r added_rule$ref_limit` on at least `r pct_share`% of its original test pages (training pages and repeats not counted). Unlike rule 2 of the plan, it counts confusions: pages on which another version was rated 90 or more.[^data-1]
+
+[^data-1]: The thresholds are set in `analysis/analyze_with_added_rule.py`.
+
+**Reason.** Rule 2 excludes a session whose hidden reference is below 90 on more than 20% of its test pages, confusions not counted. The plan leaves confusions out because a version can sound almost identical to the reference, as A2B can on the Zhu clips. A hidden reference rated near 0 is a different case: every page told listeners to rate it 100, yet the confusion clause would still keep such a session.
+
+**When.** The rule and its two thresholds were set during data collection, after the first session that met it. Interim results with the plan's rules, the tests included, had already been computed. Results with the plan's rules alone are therefore reported next to the final ones.
+
+**Effect.** Sessions that meet the rule: `r n_added_rule_meets`. The plan's rules keep `r n_added_rule_excl` of them, so the analysis keeps `r n_listeners` listeners instead of `r n_planned_kept`. The strict BS.1534-3 and wired-headphone robustness checks use the plan's definitions on the final kept set.
+
+The table compares the Wilcoxon tests with and without the added rule. The decision at 0.05 is the same for `r n_same_dev` of `r nrow(tab_deviation)` tests.
+
+```{r deviation-table}
+tab_deviation %>%
+  arrange(factor(dataset, ds_levels)) %>%
+  transmute(Dataset = label_ds(dataset), Comparison = cmp_label(comparison),
+            `n (planned / final)` = sprintf("%d / %d", n_planned, n_final),
+            `Median diff. (planned / final)` = sprintf("%s / %s", fs1(median_diff_planned), fs1(median_diff_final)),
+            `W (planned / final)` = sprintf("%g / %g", W_planned, W_final),
+            `p (planned / final)` = sprintf("%s / %s", fmt_p(p_planned), fmt_p(p_final)),
+            `p (Holm, planned / final)` = sprintf("%s / %s", fmt_p(p_holm_planned), fmt_p(p_holm_final)),
+            `Same decision` = if_else(same_decision, "yes", "NO")) %>%
+  kb(caption = cap_plus("Wilcoxon tests with the screening rules of the analysis plan (planned) and with the added rule (final).",
+                        float_tie_note(tie_note_tables$deviation)))
+```
+
+# Participants
+
+```{r participants}
+kb(tab_participants_wide, caption = sprintf(paste(
+  "Kept listeners (N = %d), self-reported in the questionnaire; the sample rate and browser rows count all %d published",
+  "sessions. Time on the rating pages includes training and repeated pages."), n_listeners, n_all_sessions))
+```
+
+Questionnaire caveats:
+
+```{r sample-notes, results = "asis"}
+cat(paste0("- ", sample_notes), sep = "\n")
+```
+
+
+# Validity and reliability
+
+```{r validity-values}
+v_all <- tab_validity %>% filter(dataset == "Both datasets")
+n_ref_below <- v_all$n_pages - v_all$ref_ge90_n
+```
+
+**Hidden reference.** The kept listeners rated the hidden reference 90 or higher on `r v_all$ref_ge90_n` of `r v_all$n_pages` test pages (`r f1(sample_text$ref_ge90_pct)`%; Zhu `r f1(sample_text$ref_ge90_pct_zhu)`%, 3D-MARCo `r f1(sample_text$ref_ge90_pct_marco)`%), median `r f1(sample_text$ref_median)`. Of the `r n_ref_below` pages below 90, `r sample_text$ref_confusions` were *confusions* (another version rated 90 or higher). Plan rule 2 does not count these as misses; the strict BS.1534-3 rule does.
+
+**Low anchor.** The low anchor (the reference low-pass filtered at 3.5 kHz) had page-level medians of `r f1(sample_text$lp_median_zhu)` (Zhu) and `r f1(sample_text$lp_median_marco)` (3D-MARCo), against `r f1(sample_text$ref_median)` for the hidden reference.
+
+```{r validity-table}
+tab_validity %>%
+  transmute(Dataset = dataset, `Test pages` = n_pages,
+            `Ref. >= 90` = sprintf("%d (%.1f%%)", ref_ge90_n, ref_ge90_pct),
+            `Ref. median [IQR]` = sprintf("%.1f [%.1f, %.1f]", ref_median, ref_q1, ref_q3),
+            `Confusions` = ref_confusions_n,
+            `LP anchor, page median [IQR]` = sprintf("%.1f [%.1f, %.1f]", lp_median, lp_q1, lp_q3),
+            `LP anchor, median of listener means` = lp_median_listener_mean) %>%
+  kb(caption = "Hidden reference and low-pass anchor on the test pages of the kept listeners (repeats not included).")
+```
+
+```{r repeat-pages}
+rep_page_txt <- distinct(fig_data$repeat_pairs, dataset, clip_lab) %>% arrange(dataset, clip_lab) %>%
+  with(and_list(sprintf("%s (%s)", clip_lab, ds_short[as.character(dataset)])))
+```
+
+**Repeated pages.** Two pages were presented twice: `r rep_page_txt`. Listeners gave a median of `r median(rel_listener$n_pairs)` rating pairs. The per-listener mean absolute difference between the two presentations had a median of `r f1(sample_text$rel_absdiff_median)` points (interquartile range, IQR, `r f1(sample_text$rel_absdiff_q1)` to `r f1(sample_text$rel_absdiff_q3)`), with `r n_lis(sample_text$n_flag_unreliable)` above `r MAX_REPEAT_DIFF` points. The second presentation was rated `r f1(abs(sample_text$rel_signed_mean))` points `r if (sample_text$rel_signed_mean < 0) "lower" else "higher"` on average. Condition means correlate across presentations at r = `r f1(sample_text$rel_r_group, 2)`; the per-listener r has a median of `r f1(sample_text$rel_r_listener_median, 2)` (IQR `r f1(sample_text$rel_r_listener_q1, 2)` to `r f1(sample_text$rel_r_listener_q3, 2)`).[^participants-1]
+
+[^participants-1]: Per screening rule 6, this paragraph and Fig. 4 (right) exclude the hidden reference. Including it, the median per-listener difference is `r f1(rep_median_with_ref)` points (the reference sits at 100 both times).
+
+```{r reliability-table}
+# counts as they are, everything else with two decimals, whatever the value
+kb(tab_reliability %>% transmute(Measure = measure,
+                                 Value = ifelse(grepl("^(Listeners|Rating pairs)", measure), sprintf("%g", value),
+                                                sprintf("%.2f", value))),
+   caption = "Test-retest reliability on the repeated pages, hidden reference excluded.")
+```
+
+```{r fig-reliability, results = "asis"}
+show_fig(file.path(plot_dir, paste0(fig_files[["reliability"]], ".png")), fig_captions[["reliability"]])
+```
+
+# Results
+
+## Descriptive statistics
+
+```{r ranking}
+ranking <- function(ds) desc_tab %>% filter(dataset == ds) %>% arrange(desc(mean)) %>%
+  with(paste(sprintf("%s %s", label_cond(condition), f1(mean)), collapse = " > "))
+```
+
+The table and Fig. 1 show listener means over the `r n_pages_ds` test pages of each dataset (N = `r n_listeners`). Conditions ordered by mean:
+
+- **Zhu:** `r ranking("zhu")`.
+- **3D-MARCo:** `r ranking("marco")`.
+
+```{r descriptive-table}
+desc_sorted <- desc_tab %>% arrange(dataset, condition)
+i_tb <- with(desc_tab, which.max(pmax(abs(round(lo, 1) - round(boot_lo, 1)), abs(round(hi, 1) - round(boot_hi, 1)))))   # where t and bootstrap differ most
+tb_where <- sprintf("%s on %s", cond_prose[[as.character(desc_tab$condition[i_tb])]],
+                    ds_short[[as.character(desc_tab$dataset[i_tb])]])
+desc_sorted %>%
+  transmute(Condition = label_cond(condition), Median = median,
+            IQR = sprintf("%s to %s", f1(q1), f1(q3)), Mean = mean, `95% CI (t)` = ci_txt(lo, hi),
+            `95% CI (bootstrap)` = ci_txt(boot_lo, boot_hi)) %>%
+  kb_ds(desc_sorted$dataset, caption = sprintf(paste(
+    "Listener means per dataset and condition (N = %d). The t-based CI over listeners follows BS.1534-3 and is the",
+    "one in the figures. The analysis plan specified the percentile bootstrap CI (10 000",
+    "resamples of listeners, Python summary.csv); the two differ by at most %s points, for %s."), n_listeners,
+    f1(ci_t_vs_boot), tb_where) %>% cap_plus(over_scale_note(desc_tab)))
+```
+
+```{r fig-by-dataset, results = "asis"}
+show_fig(file.path(plot_dir, paste0(fig_files[["by_dataset"]], ".png")),
+         cap_plus(fig_captions[["by_dataset"]], over_scale_note(desc_tab)))
+```
+
+## Mixed model M1 (primary analysis)
+
+M1 models the page-level ratings of the three systems: score ~ system x dataset, with crossed random intercepts for listener, listener x system, clip and clip x system (REML). Each contrast compares the proposed method with one baseline within one dataset (estimated marginal means, Kenward-Roger df, Holm correction over `r nrow(tab_contrasts)` contrasts). Because of the clip x system term, the intervals cover the variation between clips, so they are wider than intervals over listener means alone. The random part, sensitivity models and bounded-scale checks are in Appendix A3.
+
+```{r m1-main-table}
+tab_contrasts %>%
+  transmute(Dataset = dataset_label, Comparison = cmp_label(comparison), Estimate = estimate,
+            `95% CI` = ci_txt(ci95_lo, ci95_hi), `df (KR)` = df, t = statistic, `p (Holm)` = fmt_p(p_holm),
+            `At 0.05` = sig(p_holm), `Wilcoxon p (Holm)` = fmt_p(wilcoxon_p_holm)) %>%
+  kb(caption = "M1 contrasts, proposed minus baseline within each dataset (03_M1_contrasts.csv).",
+     format.args = list(nsmall = 1))
+n_same_main <- sum((tab_contrasts$p_holm < 0.05) == (tab_contrasts$wilcoxon_p_holm < 0.05))
+```
+
+The M1 decision at 0.05 is the same as that of the Wilcoxon test (Section 4.3) for `r n_same_main` of `r nrow(tab_contrasts)` comparisons. The M1 intervals are `r f1(min(ci_ratio))` to `r f1(max(ci_ratio))` times as wide as the bootstrap intervals of the mean differences over listeners.
+
+## Wilcoxon tests on listener means
+
+Each test compares the proposed method with one baseline within one dataset, using a two-sided paired Wilcoxon signed-rank test on listener means and Holm correction over `r nrow(conf)` tests. Effect sizes: median paired difference (distribution-free 95% CI), mean difference (bootstrap CI) and matched-pairs rank-biserial r (-1 to 1).
+
+```{r conf-table}
+conf_show <- function(tab) tab %>% transmute(
+  Dataset = label_ds(dataset), Comparison = cmp_label(comparison), n,
+  `Median diff.` = median_diff,
+  `Mean diff. [95% bootstrap CI]` = paste(fs1(mean_diff), ci_txt(mean_diff_ci95_lo, mean_diff_ci95_hi)),
+  `Rank-biserial r` = fmt_rb(rank_biserial), W = sprintf("%g", W), p = fmt_p(p), `p (Holm)` = fmt_p(p_holm))
+# W as text, so that 0 does not become 0.0 next to a W of x.5; right-aligned like the other counts
+conf_align <- c("l", "l", "r", "r", "l", "l", "r", "l", "l")
+kb(conf_show(conf), align = conf_align,
+   caption = cap_plus("Wilcoxon tests on listener means, all kept listeners (confirmatory.csv).", float_tie_note(tie_note_tables$confirmatory)))
+```
+
+```{r conf-sentences, results = "asis"}
+conf_sentence <- function(ds, other) {
+  w <- function(col) wil(ds, other, col)
+  p <- function(col) pd(ds, other, col)
+  ties <- if (p("n_tie") > 0) sprintf(", %d tied", p("n_tie")) else ""
+  sprintf(paste("- **%s, CRM-v2 vs %s.** Median paired difference %s points (95%% CI %s), mean %s %s.",
+                "%d of %d listeners rated the proposed method higher, %d lower%s; rank-biserial r = %s,",
+                "W = %g, p_Holm %s: %s at 0.05."),
+          ds_short[[ds]], lc(other), fs1(p("median")), ci_txt(p("lo"), p("hi")), fs1(w("mean_diff")),
+          ci_txt(w("mean_diff_ci95_lo"), w("mean_diff_ci95_hi")), p("n_pos"), w("n"), p("n_neg"), ties,
+          fmt_rb(w("rank_biserial")), w("W"), p_txt(w("p_holm")), sig(w("p_holm")))
+}
+conf_keys <- conf %>% transmute(dataset, other = sub("^proposed_crm_v2 vs ", "", comparison))
+cat(mapply(conf_sentence, conf_keys$dataset, conf_keys$other), sep = "\n")
+```
+
+```{r fig-paired, results = "asis"}
+show_fig(file.path(plot_dir, paste0(fig_files[["paired_diff"]], ".png")), fig_captions[["paired_diff"]])
+```
+
+## Robustness checks (analysis plan)
+
+Each check reruns the Wilcoxon tests on a subset of the kept listeners.
+
+```{r robustness}
+robust <- function(tab) {
+  j <- inner_join(conf, tab, by = c("dataset", "comparison"), suffix = c("", "_r"))
+  list(n = unique(tab$n), same = sum((j$p_holm < 0.05) == (j$p_holm_r < 0.05)), k = nrow(j),
+       max_change = max(abs(j$median_diff_r - j$median_diff)),
+       zz_p = j$p_holm_r[j$dataset == "zhu" & j$comparison == cmp("Z")])
+}
+rs <- robust(conf_strict)
+rw <- robust(conf_wired)
+```
+
+- **Strict BS.1534-3 hidden-reference rule** (`r sample_text$n_flag_strict` flagged listeners removed, n = `r rs$n`): `r rs$same` of `r rs$k` tests reach the same decision at 0.05 as the main analysis. Median differences change by at most `r f1(rs$max_change)` points. CRM-v2 vs Zhu U-Net on Zhu stays `r sig(rs$zz_p)` (p_Holm `r p_txt(rs$zz_p)`).
+- **Wired headphones, spatial processing off** (n = `r rw$n`): `r rw$same` of `r rw$k` tests reach the same decision. Median differences change by at most `r f1(rw$max_change)` points. CRM-v2 vs Zhu U-Net on Zhu: p_Holm `r p_txt(rw$zz_p)`.`r if (sample_text$n_bt_model_wired_subset == 0) "" else if (sample_text$n_bt_model_wired_subset_cable == sample_text$n_bt_model_wired_subset) sprintf(" In this subset, %s named a mainly Bluetooth headphone model that also plays over a cable (see Participants), so these wired answers cannot be confirmed.", n_lis(sample_text$n_bt_model_wired_subset)) else sprintf(" In this subset, %s named a headphone model that is Bluetooth-only or mainly Bluetooth (see Participants), so the subset is not strictly wired.", n_lis(sample_text$n_bt_model_wired_subset))`
+
+```{r robustness-tables}
+kb(conf_show(conf_strict), align = conf_align,
+   caption = cap_plus("Robustness: strict BS.1534-3 hidden-reference rule (confirmatory_strict.csv).",
+                      float_tie_note(tie_note_tables$strict)))
+kb(conf_show(conf_wired), align = conf_align,
+   caption = cap_plus("Robustness: wired headphones and spatial processing off (confirmatory_wired.csv).",
+                      float_tie_note(tie_note_tables$wired)))
+```
+
+# Per-clip results and the clip dependence on Zhu
+
+```{r fig-by-clip, results = "asis"}
+show_fig(file.path(plot_dir, paste0(fig_files[["by_clip"]], ".png")),
+         cap_plus(fig_captions[["by_clip"]], over_scale_note(fig_data$by_clip)))
+```
+
+```{r clip-values}
+# per clip: raw mean of the page differences over listeners, t CI, Holm over the clips of a dataset (03_models.R)
+ctab <- function(ds, other) tab_clip_contrasts %>% filter(dataset == ds, comparison == cmp(other))
+zc <- ctab("zhu", "Z") %>% arrange(desc(raw_mean_diff))
+het <- function(ds, other) tab_clip_heterogeneity %>% filter(dataset == ds, comparison == cmp(other))
+clip_list <- function(rows) if (nrow(rows)) and_list(sprintf("%s (%s %s)", clip_word(rows$clip), fs1(rows$raw_mean_diff),
+                                                            ci_txt(rows$t_lo, rows$t_hi))) else "no clip"
+top <- zc[1, ]
+mean_without_top <- mean(zc$raw_mean_diff[-1])
+n_clips_pos <- function(ds, other) sum(ctab(ds, other)$raw_mean_diff > 0)
+n_clips_ds  <- function(ds) nrow(ctab(ds, "Z"))
+mc_card <- ctab("marco", "C") %>% arrange(raw_mean_diff)
+n_card_unclear <- sum(mc_card$direction == "no clear difference")
+```
+
+**Zhu, CRM-v2 vs Zhu U-Net.** The difference `r if (het("zhu", "Z")$p < 0.05) "changes" else "does not clearly change"` between clips.[^perclip-1] Per clip (paired t-test, Holm over the `r nrow(zc)` clips), the proposed method is clearly higher on `r clip_list(zc %>% filter(direction == "proposed higher"))` and clearly lower on `r clip_list(zc %>% filter(direction == "proposed lower"))`. The other `r sum(zc$direction == "no clear difference")` clips show no clear difference. The largest difference, on `r clip_word(top$clip)` (`r fs1(top$raw_mean_diff)` points), `r if (mean_without_top <= 0) sprintf("carries the positive mean of %s: over the other %d clips the raw mean difference is %s points", fs1(wil("zhu", "Z", "mean_diff")), nrow(zc) - 1, fs1(mean_without_top)) else sprintf("is the largest contribution to the mean of %s; over the other %d clips the raw mean difference is %s points", fs1(wil("zhu", "Z", "mean_diff")), nrow(zc) - 1, fs1(mean_without_top))`.
+
+[^perclip-1]: Rank-based Friedman test of the page-level differences (proposed minus comparison on each test page) over the `r het("zhu", "Z")$n_clips` clips, listeners as blocks: chi2(`r het("zhu", "Z")$df`) = `r f1(het("zhu", "Z")$chisq)`, p `r p_txt(het("zhu", "Z")$p)`. The clip x system likelihood-ratio test of M1, the analysis plan's mixed model, is in Appendix A3 (`analysis_appendix.md`).
+
+**3D-MARCo.** The proposed method is above Zhu U-Net on `r n_clips_pos("marco", "Z")` of `r n_clips_ds("marco")` clips and above A2B on `r n_clips_pos("marco", "A")` of `r n_clips_ds("marco")`. Against the cardioid decode, the difference ranges from `r fs1(min(mc_card$raw_mean_diff))` to `r fs1(max(mc_card$raw_mean_diff))` points (Friedman p `r p_txt(het("marco", "C")$p)`). It is clearly positive on `r sum(mc_card$direction == "proposed higher")` of `r nrow(mc_card)` clips and not clearly different from zero on `r n_card_unclear` (`r and_list(clip_word(mc_card$clip[mc_card$direction == "no clear difference"]))`).
+
+```{r clip-means-table}
+clip_means_wide <- fig_data$by_clip %>%
+  arrange(dataset, clip_lab, condition) %>%
+  select(dataset, Clip = clip_lab, cond, mean) %>%
+  pivot_wider(names_from = cond, values_from = mean)
+kb_ds(select(clip_means_wide, -dataset), clip_means_wide$dataset,
+      caption = sprintf("Mean rating per clip and condition (N = %d listeners).", n_listeners))
+```
+
+```{r clip-contrast-table}
+clip_tab <- tab_clip_contrasts %>%
+  transmute(dataset, clip, other = sub("^proposed_crm_v2 vs ", "", comparison),
+            txt = sprintf("%s %s%s (%s%d/%d)", fs1(raw_mean_diff), ci_txt(t_lo, t_hi), if_else(p_t_holm < 0.05, "*", ""),
+                          if_else(is.na(model_diff), "", paste0("M1 ", fs1(model_diff), "; ")),
+                          n_proposed_higher, n_baseline_higher)) %>%
+  mutate(other = factor(paste("vs", label_cond(other)), levels = paste("vs", cond_labels))) %>%
+  pivot_wider(names_from = other, values_from = txt, names_sort = TRUE) %>%
+  arrange(factor(dataset, ds_levels), label_clip(clip)) %>%
+  mutate(Clip = label_clip(clip))
+kb_ds(clip_tab %>% select(Clip, starts_with("vs ")), clip_tab$dataset,
+      caption = sprintf(paste("CRM-v2 minus comparison per clip: raw mean over listeners with an unadjusted paired t 95%% CI; * Holm-adjusted",
+                              "p < 0.05 over the %d clips of the dataset. In brackets: M1 clip-level estimate (shrunk toward the",
+                              "dataset mean; not available for the cardioid decode, which is not in M1) and the listeners rating",
+                              "the proposed method higher / lower."), n_clips_ds("zhu")))
+kb(tab_clip_heterogeneity %>%
+     transmute(Dataset = dataset_label, Comparison = cmp_label(comparison), Listeners = n_listeners, Clips = n_clips,
+               `Friedman chi2` = chisq, df, p = fmt_p(p)),
+   caption = "Does the difference change between clips? Friedman test of the page-level differences (blocks = listeners).")
+```
+
+# Session information
+
+```{r session}
+pk <- c("lme4", "lmerTest", "pbkrtest", "emmeans", "glmmTMB", "DHARMa", "performance", "ggplot2", "patchwork",
+        "dplyr", "tidyr", "readr", "knitr", "rmarkdown")
+kb(tibble(Package = c("R", pk), Version = c(paste(R.version$major, R.version$minor, sep = "."),
+                                            sapply(pk, function(p) as.character(packageVersion(p))))),
+   caption = "Software used for this report (the model fits are cached in results/R/03_models_fitted.rds).")
+```

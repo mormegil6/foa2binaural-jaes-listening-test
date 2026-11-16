@@ -1,0 +1,113 @@
+cff-version: 1.2.0
+message: "If you use these data or this analysis code, please cite the paper below and this dataset."
+type: dataset
+title: "FOA-to-Binaural Listening Test (JAES) - Supplementary Materials"
+abstract: >-
+  Ratings, closed questionnaire answers and headphone-check results of an online
+  MUSHRA listening test (webMUSHRA) in which listeners rated binaural renderings of
+  first-order Ambisonics recordings from the Zhu et al. dataset and 3D-MARCo against
+  a recorded binaural reference, with the test configuration, the analysis plan
+  fixed before data collection with its screening and confirmatory tests and one
+  screening rule added during data collection (reported as a deviation), and the
+  Python and R analysis that generates every statistic, table, figure and LaTeX
+  value of the listening-test part of the accompanying paper. The paper extends the
+  AVARIG 2026 paper "Complex Ratio Mask Ambisonics-to-Binaural Rendering with
+  Intensity Vector Features and Perceptual Multi-Objective Optimization" with this
+  test. Participant codes are replaced with new numbers in a random order. Arrival
+  and completion times, the technical answers (browser, device, audio sample rate)
+  and the free-text answers are removed; page times are kept in whole seconds. The
+  only data derived from the removed answers are counts over all sessions (browser
+  family, sample rate, first and last collection date) and two coarse categories
+  per session (original or fixed web player, judged from the completion time and
+  the time on the rating pages; Bluetooth headphone model named). The stimuli are
+  not redistributed.
+authors:
+  - family-names: "Mróz"
+    given-names: "Bartłomiej"
+    orcid: "https://orcid.org/0000-0002-8983-9050"
+    affiliation: "Gdańsk University of Technology, Department of Multimedia Systems"
+  - family-names: "Zaporowski"
+    given-names: "Szymon"
+    orcid: "https://orcid.org/0000-0003-0814-1097"
+    affiliation: "Gdańsk University of Technology, Department of Multimedia Systems"
+version: "1.0.0"
+license: CC-BY-4.0
+keywords:
+  - Ambisonics
+  - first-order Ambisonics
+  - binaural rendering
+  - spatial audio
+  - complex ratio mask
+  - listening test
+  - MUSHRA
+  - webMUSHRA
+  - mixed-effects models
+  - reproducible research
+preferred-citation:
+  type: article
+  title: "Perceptual Evaluation of Neural Ambisonics-to-Binaural Renderers, Including a Complex Ratio Mask Model"
+  authors:
+    - family-names: "Mróz"
+      given-names: "Bartłomiej"
+      orcid: "https://orcid.org/0000-0002-8983-9050"
+      affiliation: "Gdańsk University of Technology, Department of Multimedia Systems"
+    - family-names: "Zaporowski"
+      given-names: "Szymon"
+      orcid: "https://orcid.org/0000-0003-0814-1097"
+      affiliation: "Gdańsk University of Technology, Department of Multimedia Systems"
+  journal: "Journal of the Audio Engineering Society"
+  status: in-preparation
+references:
+  - type: article
+    authors:
+      - family-names: "Schoeffler"
+        given-names: "Michael"
+      - family-names: "Bartoschek"
+        given-names: "Sarah"
+      - family-names: "Stöter"
+        given-names: "Fabian-Robert"
+      - family-names: "Roess"
+        given-names: "Marlene"
+      - family-names: "Westphal"
+        given-names: "Susanne"
+      - family-names: "Edler"
+        given-names: "Bernd"
+      - family-names: "Herre"
+        given-names: "Jürgen"
+    title: "webMUSHRA - A Comprehensive Framework for Web-based Listening Tests"
+    journal: "Journal of Open Research Software"
+    volume: 6
+    issue: 1
+    start: 8
+    year: 2018
+    doi: "10.5334/jors.187"
+    repository-code: "https://github.com/audiolabs/webMUSHRA"
+  - type: dataset
+    authors:
+      - family-names: "Zhu"
+        given-names: "Yin"
+      - family-names: "Kong"
+        given-names: "Qiuqiang"
+      - family-names: "Shi"
+        given-names: "Junjie"
+      - family-names: "Liu"
+        given-names: "Shilei"
+      - family-names: "Ye"
+        given-names: "Xuzhou"
+      - family-names: "Wang"
+        given-names: "Ju-Chiang"
+      - family-names: "Zhang"
+        given-names: "Junping"
+    title: "Ambisonic-Binaural"
+    year: 2022
+    doi: "10.5281/zenodo.7212795"
+    license: CC-BY-4.0
+  - type: dataset
+    authors:
+      - family-names: "Lee"
+        given-names: "Hyunkook"
+      - family-names: "Johnson"
+        given-names: "Dale"
+    title: "3D Microphone Array Recording Comparison (3D-MARCo)"
+    year: 2019
+    doi: "10.5281/zenodo.3477602"

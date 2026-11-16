@@ -1,0 +1,3 @@
+dataset,comparison,n,median_diff,mean_diff,n_proposed_higher,n_other_higher,n_tie,rank_biserial,W,p,p_holm,dataset_label,comparison_label
+zhu,proposed_crm_v2 vs anchor_foa_cardioid,47,-17.5,-18.414893617021278,2,44,1,-0.9870490286771508,7,5.5821564049510335e-9,1.1164312809902067e-8,Zhu et al. (H3-VR + KU100),CRM-v2 - Cardioid decode
+marco,proposed_crm_v2 vs anchor_foa_cardioid,47,5.5,7.475177304964539,41,6,0,0.7783687943262412,125,5.133566105541831e-7,5.133566105541831e-7,3D-MARCo (Ambeo + KU100),CRM-v2 - Cardioid decode

@@ -1,0 +1,4 @@
+dataset,n_pages,ref_ge90_n,ref_ge90_pct,ref_median,ref_q1,ref_q3,ref_confusions_n,lp_median,lp_q1,lp_q3,lp_median_listener_mean
+Both datasets,564,524,92.9,100,100,100,34,29.5,14,48.2,33.2
+Zhu et al. (H3-VR + KU100),282,262,92.9,100,100,100,18,27,14,49.8,33
+3D-MARCo (Ambeo + KU100),282,262,92.9,100,100,100,16,30,15,46.8,34

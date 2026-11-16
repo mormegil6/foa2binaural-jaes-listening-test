@@ -1,0 +1,7 @@
+dataset,comparison,n_listeners,n_clips,chisq,df,p,dataset_label,comparison_label
+zhu,proposed_crm_v2 vs a2b_btpab,47,6,101.29447852760737,5,2.8195422135407365e-20,Zhu et al. (H3-VR + KU100),CRM-v2 - A2B
+marco,proposed_crm_v2 vs a2b_btpab,47,6,11.116923076923078,5,0.049110398188555865,3D-MARCo (Ambeo + KU100),CRM-v2 - A2B
+zhu,proposed_crm_v2 vs anchor_foa_cardioid,47,6,62.37507711289327,5,3.9217072416722375e-12,Zhu et al. (H3-VR + KU100),CRM-v2 - Cardioid decode
+marco,proposed_crm_v2 vs anchor_foa_cardioid,47,6,39.49815270935961,5,1.8850356209303538e-7,3D-MARCo (Ambeo + KU100),CRM-v2 - Cardioid decode
+zhu,proposed_crm_v2 vs zhu2022,47,6,75.74481074481075,5,6.5036345905416535e-15,Zhu et al. (H3-VR + KU100),CRM-v2 - Zhu U-Net
+marco,proposed_crm_v2 vs zhu2022,47,6,10.78029375764994,5,0.055914385662948846,3D-MARCo (Ambeo + KU100),CRM-v2 - Zhu U-Net

@@ -1,0 +1,406 @@
+# Test v4, one session (overall quality): 6 Zhu + 6 3D-MARCo pages, Szymon's renders of 2026-10-22.
+# Built by tools/config_generator/build_v4.py. Edit the generator, not this file. Contact: bartlomiej.mroz@pg.edu.pl.
+testname: 'FOA-to-binaural listening test v4 (Zhu + 3D-MARCo)'
+testId: foa2bin_v4
+headerText: 'FOA-to-binaural listening test (AVARIG 2026 follow-up)'
+paperUrl: 'https://aes.org/publications/elibrary-page/?id=23351'
+resultsEndpoint: 'https://script.google.com/macros/s/AKfycbw6ilr1UPtCfIxnJ5QzJ0LDQcYr3uKqhfpuvB9EIM1oJhSmzpTBwWI9HBOO3fNlLm8M/exec'
+contactEmail: 'bartlomiej.mroz@pg.edu.pl'
+bufferSize: 2048
+stopOnErrors: true
+showButtonPreviousPage: true
+pages:
+- type: generic
+  id: intro
+  name: 'Wstęp · Introduction'
+  content: '<div style="display:flex;flex-wrap:wrap;gap:1em;justify-content:center;max-width:1560px;margin:0 auto;text-align:left;font-size:.95em;line-height:1.35"><div class="wm-card" style="flex:1 1 460px;max-width:760px;box-sizing:border-box;background:#f3f3f3;border-radius:6px;padding:.35em 1em"><span style="color:#888;font-size:.75em;font-weight:bold;letter-spacing:.12em">PL</span><p style="margin:.5em 0">Potrzebne są słuchawki (przewodowe lub dobre bezprzewodowe) i ciche miejsce. Wyłącz dźwięk przestrzenny i śledzenie ruchu głowy (np. w AirPods), wirtualny dźwięk przestrzenny (Windows Sonic, Dolby Atmos for Headphones, tryb 7.1 w słuchawkach do gier) oraz efekty dźwiękowe i korektor (EQ): nagrania są już przygotowane do słuchania na słuchawkach, a takie przetwarzanie je zmienia. Na początku krótki test sprawdzi, czy słuchasz przez słuchawki i czy lewy i prawy kanał nie są zamienione. Użyj komputera (laptopa lub stacjonarnego), najlepiej z przeglądarką Chrome: test wczytuje dużo nagrań naraz i na telefonie lub tablecie może nie działać.</p><p style="margin:.5em 0">Jeśli wiesz, jak to zrobić, ustaw w systemie częstotliwość próbkowania wyjścia audio na <b>48 kHz</b> (z taką częstotliwością zapisano nagrania). Jeśli nie, nie szkodzi: przeglądarka sama przeliczy dźwięk.</p><p style="margin:.5em 0">Na każdej stronie jest referencja oraz kilka wersji tego samego 10-sekundowego nagrania. Wśród nich jest ukryta kopia referencji i wersje celowo zdegradowane. Odtwarzaj i przełączaj wersje dowolnie (pętla), a następnie oceń każdą w skali 0–100 względem referencji. Ukrytą referencję oceń na 100; jeśli kilka wersji brzmi jak referencja, oceń je wszystkie na 100. Przesuń każdy suwak, także gdy zostawiasz wysoką ocenę. Przycisk „Next” odblokuje się dopiero wtedy, gdy odtworzysz i ocenisz każdą wersję.</p><p style="margin:.5em 0">Test: sprawdzenie słuchawek, 2 strony treningowe, potem 14 stron z oceną <b>jakości ogólnej</b> (ok. 30–35 minut). Między stronami możesz zrobić krótką przerwę, ale nie zamykaj przy tym strony: postęp nie jest zapisywany.</p><p style="margin:.5em 0"><b>Jakość ogólna</b>: na ile każda wersja brzmi jak referencja, biorąc pod uwagę wszystko: barwę, kierunki, eksternalizację i artefakty.</p></div><div class="wm-card" style="flex:1 1 460px;max-width:760px;box-sizing:border-box;background:#f3f3f3;border-radius:6px;padding:.35em 1em"><span style="color:#888;font-size:.75em;font-weight:bold;letter-spacing:.12em">EN</span><p style="margin:.5em 0">You need headphones (wired or good wireless ones) and a quiet place. Switch off spatial audio and head tracking (e.g. on AirPods), virtual surround (Windows Sonic, Dolby Atmos for Headphones, 7.1 mode on gaming headsets) and sound effects or EQ: the recordings are already made for headphones, and such processing changes them. A short check at the start makes sure you are listening on headphones and that left and right are not swapped. Use a laptop or desktop computer, preferably with Chrome: the test loads many recordings at once and may not work on a phone or tablet.</p><p style="margin:.5em 0">If you know how, set your system audio output to <b>48 kHz</b> (the rate of the recordings). If not, that is fine: the browser converts the sound itself.</p><p style="margin:.5em 0">Each page has a reference and several versions of the same 10-second recording. One of them is a hidden copy of the reference and some are deliberately degraded. Play and switch freely (loop), then rate each version from 0 to 100 against the reference. Rate the hidden reference 100; if several versions sound like the reference, rate them all 100. Move every slider, even if you keep a high score. <b>Next</b> unlocks only after you have played and rated every version.</p><p style="margin:.5em 0">The test: headphone check, 2 training pages, then 14 pages rating <b>overall quality</b> (about 30–35 minutes). You can take a short break between pages, but keep this page open: progress is not saved.</p><p style="margin:.5em 0"><b>Overall quality</b>: how close each version sounds to the reference, considering everything: tone colour, directions, externalisation and artefacts.</p></div></div><p style="max-width:1180px;margin:.8em auto 0 auto;text-align:center;color:#666"><small>Nagrania · Recordings: 3D-MARCo, © 2019 Hyunkook Lee i Dale Johnson, Applied Psychoacoustics Lab, University of Huddersfield, licencja CC BY-NC 3.0 (fragmenty przetworzone · excerpts processed); Zhu et al. 2022.</small></p>'
+- type: consent
+  id: consent
+  name: 'Zgoda na udział · Consent'
+  mustConsent: true
+  content: '<div style="display:flex;flex-wrap:wrap;gap:1em;justify-content:center;max-width:1560px;margin:0 auto;text-align:left;font-size:.95em;line-height:1.35"><div class="wm-card" style="flex:1 1 460px;max-width:760px;box-sizing:border-box;background:#f3f3f3;border-radius:6px;padding:.35em 1em"><span style="color:#888;font-size:.75em;font-weight:bold;letter-spacing:.12em">PL</span><p style="margin:.5em 0"><b>Informacja o badaniu</b></p><p style="margin:.5em 0"><b>Cel.</b> Badanie jest częścią pracy naukowej nad binauralnym odtwarzaniem nagrań ambisonicznych (FOA). Sprawdzamy, jak słuchacze oceniają różne metody przetwarzania w porównaniu z nagraniem referencyjnym.</p><p style="margin:.5em 0"><b>Zakres danych.</b> Zbieramy Twoje oceny, odpowiedzi z ankiety, wyniki testu słuchawek (odpowiedzi i czas reakcji), informacje o przebiegu odsłuchu (czas spędzony na każdej stronie, liczbę odtworzeń) oraz podstawowe dane techniczne: wersję przeglądarki i systemu, częstotliwość próbkowania karty dźwiękowej i czas ukończenia testu. Nie pytamy o imię i nazwisko ani o dane kontaktowe.</p><p style="margin:.5em 0"><b>Pytanie o słuch.</b> Ankieta na końcu testu pyta o stwierdzone problemy ze słuchem. Odpowiedź jest dobrowolna (możesz wybrać „Wolę nie podawać”); jeśli odpowiesz, zgadzasz się na wykorzystanie tej informacji w badaniu.</p><p style="margin:.5em 0"><b>Kod uczestnika.</b> Wyniki zapisujemy pod losowym kodem (np. P-3F9A2C1D), a nie pod Twoim nazwiskiem. Kod zobaczysz na końcu testu.</p><p style="margin:.5em 0"><b>Dobrowolność.</b> Udział w badaniu jest dobrowolny. Możesz przerwać test w dowolnym momencie, bez podawania przyczyny, po prostu zamykając stronę. Wyniki są wysyłane dopiero po kliknięciu przycisku na ostatniej stronie.</p><p style="margin:.5em 0"><b>Administrator danych.</b> Administratorem Twoich danych jest Bartłomiej Mróz, kontakt: <b>bartlomiej.mroz@pg.edu.pl</b>.</p><p style="margin:.5em 0"><b>Podstawa prawna.</b> Dane przetwarzamy w celu badań naukowych na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO), a odpowiedź na dobrowolne pytanie o słuch na podstawie Twojej wyraźnej zgody (art. 9 ust. 2 lit. a RODO).</p><p style="margin:.5em 0"><b>Przechowywanie.</b> Wyniki zapisujemy pod losowym kodem, bez imienia, nazwiska i adresu e-mail, w arkuszu i na dysku Google administratora (Google może przetwarzać dane także poza Europejskim Obszarem Gospodarczym). Stronę udostępnia GitHub Pages, który, jak każdy serwer WWW, może rejestrować adresy IP; my adresów IP nie zbieramy. Jeśli wyślesz nam plik z wynikami e-mailem, zachowamy tylko plik, a wiadomość usuniemy. Dane w tej postaci przechowujemy tak długo, jak jest to potrzebne do weryfikacji opublikowanych wyników.</p><p style="margin:.5em 0"><b>Otwarte dane.</b> Po zakończeniu badania usuniemy z danych informacje techniczne (m.in. wersję przeglądarki i czasy) oraz odpowiedzi tekstowe, a kody uczestników zastąpimy nowymi numerami. Tak zanonimizowany zbiór (oceny i odpowiedzi z ankiety) możemy opublikować razem z artykułem jako otwarte dane zgodne z zasadami FAIR i przechowywać bezterminowo.</p><p style="margin:.5em 0"><b>Twoje prawa.</b> Możesz w każdej chwili wycofać zgodę oraz poprosić o dostęp do swoich danych, ich poprawienie lub usunięcie: napisz na adres <b>bartlomiej.mroz@pg.edu.pl</b> i podaj kod uczestnika. Wycofanie zgody nie wpływa na zgodność z prawem przetwarzania przed jej wycofaniem. Po anonimizacji nie da się już przypisać danych do Ciebie, więc nie można ich wtedy usunąć. Masz też prawo wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych.</p><p style="margin:.5em 0">Wyrażając zgodę poniżej, potwierdzasz, że masz co najmniej 18 lat, że powyższe informacje są dla Ciebie zrozumiałe i że chcesz wziąć udział w badaniu.</p></div><div class="wm-card" style="flex:1 1 460px;max-width:760px;box-sizing:border-box;background:#f3f3f3;border-radius:6px;padding:.35em 1em"><span style="color:#888;font-size:.75em;font-weight:bold;letter-spacing:.12em">EN</span><p style="margin:.5em 0"><b>About this study</b></p><p style="margin:.5em 0"><b>Purpose.</b> This study is part of research on binaural rendering of Ambisonic (FOA) recordings. We want to know how listeners rate different processing methods against a reference recording.</p><p style="margin:.5em 0"><b>What we collect.</b> Your ratings and questionnaire answers, your headphone check results (answers and response times), how you listened (time per page, number of plays) and basic technical information: browser and system version, the sample rate of your audio device and the completion time. We do not ask for your name or contact details.</p><p style="margin:.5em 0"><b>Hearing question.</b> The questionnaire at the end of the test asks about known hearing impairment. Answering is voluntary (you can choose "Prefer not to say"); if you answer, you agree that we use this information in the study.</p><p style="margin:.5em 0"><b>Participant code.</b> Results are stored under a random code (e.g. P-3F9A2C1D), not under your name. You will see the code at the end of the test.</p><p style="margin:.5em 0"><b>Voluntary.</b> Taking part is voluntary. You can stop at any time, without giving a reason, by closing the page. Results are only sent when you click the button on the last page.</p><p style="margin:.5em 0"><b>Data controller.</b> The controller of your data is Bartłomiej Mróz, contact: <b>bartlomiej.mroz@pg.edu.pl</b>.</p><p style="margin:.5em 0"><b>Legal basis.</b> We process the data for scientific research on the basis of your consent (Art. 6(1)(a) GDPR); your answer to the optional hearing question on the basis of your explicit consent (Art. 9(2)(a) GDPR).</p><p style="margin:.5em 0"><b>Storage.</b> Results are stored under a random code, without your name or email address, in the controller''s Google Sheet and Google Drive (Google may also process data outside the European Economic Area). The site is served by GitHub Pages, which, like any web server, may log IP addresses; we do not collect IP addresses. If you email us your results file, we keep only the file and delete the message. We keep the data in this form as long as needed to verify the published results.</p><p style="margin:.5em 0"><b>Open data.</b> After the study we will remove technical information (such as browser version and times) and free-text answers, and replace participant codes with new numbers. We may publish this anonymised dataset (ratings and questionnaire answers) with the paper as open data following the FAIR principles, and keep it indefinitely.</p><p style="margin:.5em 0"><b>Your rights.</b> You can withdraw your consent at any time and ask to access, correct or delete your data: email your participant code to <b>bartlomiej.mroz@pg.edu.pl</b>. Withdrawal does not affect processing before it. Once the data are anonymised they can no longer be linked to you, so they cannot be deleted then. You also have the right to lodge a complaint with the Polish data protection authority (Prezes Urzędu Ochrony Danych Osobowych).</p><p style="margin:.5em 0">By giving consent below you confirm that you are at least 18, that you understand this information and that you want to take part.</p></div></div>'
+- type: volume
+  id: vol
+  name: 'Głośność · Volume'
+  content: 'Ustaw wygodną głośność i nie zmieniaj jej do końca testu. · Set a comfortable level and do not change it until the end of the test.'
+  stimulus: configs/listening_test_v4/audio/8943814cbb685a1a.wav
+  defaultVolume: 0.5
+- type: headphone_check
+  id: headphones
+  name: 'Test słuchawek · Headphone check'
+  content: '<div style="display:flex;flex-wrap:wrap;gap:1em;justify-content:center;max-width:1560px;margin:0 auto;text-align:left;font-size:.95em;line-height:1.35"><div class="wm-card" style="flex:1 1 460px;max-width:760px;box-sizing:border-box;background:#f3f3f3;border-radius:6px;padding:.35em 1em"><span style="color:#888;font-size:.75em;font-weight:bold;letter-spacing:.12em">PL</span><p style="margin:.5em 0">Test słuchawek trwa 1–2 minuty. Usłyszysz kilka krótkich dźwięków i odpowiesz na proste pytania na ich temat. Załóż słuchawki tak, aby lewa słuchawka (oznaczona L) była na lewym uchu. Jeśli dźwięki są za ciche, wróć na poprzednią stronę i zwiększ głośność; potem nie zmieniaj jej już do końca testu.</p></div><div class="wm-card" style="flex:1 1 460px;max-width:760px;box-sizing:border-box;background:#f3f3f3;border-radius:6px;padding:.35em 1em"><span style="color:#888;font-size:.75em;font-weight:bold;letter-spacing:.12em">EN</span><p style="margin:.5em 0">A short headphone check (1–2 minutes). You will hear a few short sounds and answer simple questions about them. Put the headphones on with the left one (marked L) on your left ear. If the sounds are too quiet, go back one page and raise the volume; after that, keep it unchanged until the end of the test.</p></div></div>'
+- type: mushra
+  id: training_1
+  name: 'Trening · Training 1/2'
+  content: '<b>Strona treningowa, oceny nie są analizowane.</b> Posłuchaj referencji i wszystkich wersji, znajdź ukrytą referencję i wersje zdegradowane, poćwicz suwaki. · <b>Training page, ratings are not analysed.</b> Listen to the reference and all versions, find the hidden reference and the degraded versions, practise the sliders.<br/><br/><b>Jakość ogólna</b>: na ile każda wersja brzmi jak referencja, biorąc pod uwagę wszystko: barwę, kierunki, eksternalizację i artefakty.<br/><b>Overall quality</b>: how close each version sounds to the reference, considering everything: tone colour, directions, externalisation and artefacts.'
+  showWaveform: false
+  enableLooping: true
+  reference: configs/listening_test_v4/audio/16d2bba3de195422.wav
+  createAnchor35: false
+  createAnchor70: false
+  stimuli:
+    proposed_crm_v2: configs/listening_test_v4/audio/abb0f0062a024143.wav
+    zhu2022: configs/listening_test_v4/audio/b90e2a52464de9e4.wav
+    a2b_btpab: configs/listening_test_v4/audio/db33d0a7e1a78882.wav
+    anchor_lp3500: configs/listening_test_v4/audio/3476e3a586c78497.wav
+    anchor_foa_cardioid: configs/listening_test_v4/audio/38b33f8bf8d67f4d.wav
+- type: mushra
+  id: training_2
+  name: 'Trening · Training 2/2'
+  content: '<b>Strona treningowa, oceny nie są analizowane.</b> Posłuchaj referencji i wszystkich wersji, znajdź ukrytą referencję i wersje zdegradowane, poćwicz suwaki. · <b>Training page, ratings are not analysed.</b> Listen to the reference and all versions, find the hidden reference and the degraded versions, practise the sliders.<br/><br/><b>Jakość ogólna</b>: na ile każda wersja brzmi jak referencja, biorąc pod uwagę wszystko: barwę, kierunki, eksternalizację i artefakty.<br/><b>Overall quality</b>: how close each version sounds to the reference, considering everything: tone colour, directions, externalisation and artefacts.'
+  showWaveform: false
+  enableLooping: true
+  reference: configs/listening_test_v4/audio/586030b1ed5e4042.wav
+  createAnchor35: false
+  createAnchor70: false
+  stimuli:
+    proposed_crm_v2: configs/listening_test_v4/audio/30d2c3da33033332.wav
+    zhu2022: configs/listening_test_v4/audio/8712fb4e45c7a490.wav
+    a2b_btpab: configs/listening_test_v4/audio/e392ce5cc7f34a00.wav
+    anchor_lp3500: configs/listening_test_v4/audio/c914d87a7a656e5e.wav
+    anchor_foa_cardioid: configs/listening_test_v4/audio/5eafdf6829fa3561.wav
+-
+  - random
+  - type: mushra
+    id: overall_zhu__zhu_001
+    name: 'Jakość ogólna · Overall quality — overall_zhu__zhu_001'
+    content: '<b>Jakość ogólna</b>: na ile każda wersja brzmi jak referencja, biorąc pod uwagę wszystko: barwę, kierunki, eksternalizację i artefakty.<br/><b>Overall quality</b>: how close each version sounds to the reference, considering everything: tone colour, directions, externalisation and artefacts.<br/><br/><small>Jedna z wersji jest ukrytą referencją: oceń ją na 100. Jeśli kilka wersji brzmi jak referencja, oceń je wszystkie na 100. Przesuń każdy suwak. · One version is the hidden reference: rate it 100. If several versions sound like the reference, rate them all 100. Move every slider.</small>'
+    showWaveform: false
+    enableLooping: true
+    reference: configs/listening_test_v4/audio/8943814cbb685a1a.wav
+    createAnchor35: false
+    createAnchor70: false
+    stimuli:
+      proposed_crm_v2: configs/listening_test_v4/audio/cd348996a59dc391.wav
+      zhu2022: configs/listening_test_v4/audio/32b1c4a4f76c31b7.wav
+      a2b_btpab: configs/listening_test_v4/audio/08119b904fe3076c.wav
+      anchor_lp3500: configs/listening_test_v4/audio/e2ebce79557c73fd.wav
+      anchor_foa_cardioid: configs/listening_test_v4/audio/ae07557743131071.wav
+  - type: mushra
+    id: overall_zhu__zhu_002
+    name: 'Jakość ogólna · Overall quality — overall_zhu__zhu_002'
+    content: '<b>Jakość ogólna</b>: na ile każda wersja brzmi jak referencja, biorąc pod uwagę wszystko: barwę, kierunki, eksternalizację i artefakty.<br/><b>Overall quality</b>: how close each version sounds to the reference, considering everything: tone colour, directions, externalisation and artefacts.<br/><br/><small>Jedna z wersji jest ukrytą referencją: oceń ją na 100. Jeśli kilka wersji brzmi jak referencja, oceń je wszystkie na 100. Przesuń każdy suwak. · One version is the hidden reference: rate it 100. If several versions sound like the reference, rate them all 100. Move every slider.</small>'
+    showWaveform: false
+    enableLooping: true
+    reference: configs/listening_test_v4/audio/30fc93e2ccc95c48.wav
+    createAnchor35: false
+    createAnchor70: false
+    stimuli:
+      proposed_crm_v2: configs/listening_test_v4/audio/45c45a689aa36e9e.wav
+      zhu2022: configs/listening_test_v4/audio/c154100982c8f09b.wav
+      a2b_btpab: configs/listening_test_v4/audio/d29615fc74e7e08d.wav
+      anchor_lp3500: configs/listening_test_v4/audio/b453ac6ff6d688b8.wav
+      anchor_foa_cardioid: configs/listening_test_v4/audio/11160405a7006836.wav
+  - type: mushra
+    id: overall_zhu__zhu_003
+    name: 'Jakość ogólna · Overall quality — overall_zhu__zhu_003'
+    content: '<b>Jakość ogólna</b>: na ile każda wersja brzmi jak referencja, biorąc pod uwagę wszystko: barwę, kierunki, eksternalizację i artefakty.<br/><b>Overall quality</b>: how close each version sounds to the reference, considering everything: tone colour, directions, externalisation and artefacts.<br/><br/><small>Jedna z wersji jest ukrytą referencją: oceń ją na 100. Jeśli kilka wersji brzmi jak referencja, oceń je wszystkie na 100. Przesuń każdy suwak. · One version is the hidden reference: rate it 100. If several versions sound like the reference, rate them all 100. Move every slider.</small>'
+    showWaveform: false
+    enableLooping: true
+    reference: configs/listening_test_v4/audio/2fc58118d2761aa2.wav
+    createAnchor35: false
+    createAnchor70: false
+    stimuli:
+      proposed_crm_v2: configs/listening_test_v4/audio/1be237c15ad0e88d.wav
+      zhu2022: configs/listening_test_v4/audio/5f023a067c078373.wav
+      a2b_btpab: configs/listening_test_v4/audio/146319e11275a31b.wav
+      anchor_lp3500: configs/listening_test_v4/audio/d6037f5d766b359c.wav
+      anchor_foa_cardioid: configs/listening_test_v4/audio/c6d47b48abcf93ae.wav
+  - type: mushra
+    id: overall_zhu__zhu_004
+    name: 'Jakość ogólna · Overall quality — overall_zhu__zhu_004'
+    content: '<b>Jakość ogólna</b>: na ile każda wersja brzmi jak referencja, biorąc pod uwagę wszystko: barwę, kierunki, eksternalizację i artefakty.<br/><b>Overall quality</b>: how close each version sounds to the reference, considering everything: tone colour, directions, externalisation and artefacts.<br/><br/><small>Jedna z wersji jest ukrytą referencją: oceń ją na 100. Jeśli kilka wersji brzmi jak referencja, oceń je wszystkie na 100. Przesuń każdy suwak. · One version is the hidden reference: rate it 100. If several versions sound like the reference, rate them all 100. Move every slider.</small>'
+    showWaveform: false
+    enableLooping: true
+    reference: configs/listening_test_v4/audio/e97671b4a04b13fc.wav
+    createAnchor35: false
+    createAnchor70: false
+    stimuli:
+      proposed_crm_v2: configs/listening_test_v4/audio/d5f8fededbdfd321.wav
+      zhu2022: configs/listening_test_v4/audio/62a5c8edf24f0583.wav
+      a2b_btpab: configs/listening_test_v4/audio/9360b0ce985982d8.wav
+      anchor_lp3500: configs/listening_test_v4/audio/07efe78001f4860a.wav
+      anchor_foa_cardioid: configs/listening_test_v4/audio/0b6aa2400f6899d0.wav
+  - type: mushra
+    id: overall_zhu__zhu_005
+    name: 'Jakość ogólna · Overall quality — overall_zhu__zhu_005'
+    content: '<b>Jakość ogólna</b>: na ile każda wersja brzmi jak referencja, biorąc pod uwagę wszystko: barwę, kierunki, eksternalizację i artefakty.<br/><b>Overall quality</b>: how close each version sounds to the reference, considering everything: tone colour, directions, externalisation and artefacts.<br/><br/><small>Jedna z wersji jest ukrytą referencją: oceń ją na 100. Jeśli kilka wersji brzmi jak referencja, oceń je wszystkie na 100. Przesuń każdy suwak. · One version is the hidden reference: rate it 100. If several versions sound like the reference, rate them all 100. Move every slider.</small>'
+    showWaveform: false
+    enableLooping: true
+    reference: configs/listening_test_v4/audio/bbfacc511e95e59c.wav
+    createAnchor35: false
+    createAnchor70: false
+    stimuli:
+      proposed_crm_v2: configs/listening_test_v4/audio/f641d01586029da1.wav
+      zhu2022: configs/listening_test_v4/audio/e506178ecd4ff190.wav
+      a2b_btpab: configs/listening_test_v4/audio/535ab400ebbff3a4.wav
+      anchor_lp3500: configs/listening_test_v4/audio/95ebecd4bf9e5030.wav
+      anchor_foa_cardioid: configs/listening_test_v4/audio/8babce69d41c80ce.wav
+  - type: mushra
+    id: overall_zhu__zhu_006
+    name: 'Jakość ogólna · Overall quality — overall_zhu__zhu_006'
+    content: '<b>Jakość ogólna</b>: na ile każda wersja brzmi jak referencja, biorąc pod uwagę wszystko: barwę, kierunki, eksternalizację i artefakty.<br/><b>Overall quality</b>: how close each version sounds to the reference, considering everything: tone colour, directions, externalisation and artefacts.<br/><br/><small>Jedna z wersji jest ukrytą referencją: oceń ją na 100. Jeśli kilka wersji brzmi jak referencja, oceń je wszystkie na 100. Przesuń każdy suwak. · One version is the hidden reference: rate it 100. If several versions sound like the reference, rate them all 100. Move every slider.</small>'
+    showWaveform: false
+    enableLooping: true
+    reference: configs/listening_test_v4/audio/9cd4dffa200464d1.wav
+    createAnchor35: false
+    createAnchor70: false
+    stimuli:
+      proposed_crm_v2: configs/listening_test_v4/audio/5aa5190ed723e149.wav
+      zhu2022: configs/listening_test_v4/audio/f263bf70fef0cea6.wav
+      a2b_btpab: configs/listening_test_v4/audio/bf717a5ae6068e21.wav
+      anchor_lp3500: configs/listening_test_v4/audio/d29bebf4c8ffe8ad.wav
+      anchor_foa_cardioid: configs/listening_test_v4/audio/fdf1a581c3fd668c.wav
+  - type: mushra
+    id: overall_marco__kwartet_1
+    name: 'Jakość ogólna · Overall quality — overall_marco__kwartet_1'
+    content: '<b>Jakość ogólna</b>: na ile każda wersja brzmi jak referencja, biorąc pod uwagę wszystko: barwę, kierunki, eksternalizację i artefakty.<br/><b>Overall quality</b>: how close each version sounds to the reference, considering everything: tone colour, directions, externalisation and artefacts.<br/><br/><small>Jedna z wersji jest ukrytą referencją: oceń ją na 100. Jeśli kilka wersji brzmi jak referencja, oceń je wszystkie na 100. Przesuń każdy suwak. · One version is the hidden reference: rate it 100. If several versions sound like the reference, rate them all 100. Move every slider.</small>'
+    showWaveform: false
+    enableLooping: true
+    reference: configs/listening_test_v4/audio/724d29b56554ca95.wav
+    createAnchor35: false
+    createAnchor70: false
+    stimuli:
+      proposed_crm_v2: configs/listening_test_v4/audio/cdc9322a951946ca.wav
+      zhu2022: configs/listening_test_v4/audio/c67c73c7c9e1bbfb.wav
+      a2b_btpab: configs/listening_test_v4/audio/e22d55183e23d1ef.wav
+      anchor_lp3500: configs/listening_test_v4/audio/50c2e7448aed412f.wav
+      anchor_foa_cardioid: configs/listening_test_v4/audio/49aee2df5efe6373.wav
+  - type: mushra
+    id: overall_marco__trio_1
+    name: 'Jakość ogólna · Overall quality — overall_marco__trio_1'
+    content: '<b>Jakość ogólna</b>: na ile każda wersja brzmi jak referencja, biorąc pod uwagę wszystko: barwę, kierunki, eksternalizację i artefakty.<br/><b>Overall quality</b>: how close each version sounds to the reference, considering everything: tone colour, directions, externalisation and artefacts.<br/><br/><small>Jedna z wersji jest ukrytą referencją: oceń ją na 100. Jeśli kilka wersji brzmi jak referencja, oceń je wszystkie na 100. Przesuń każdy suwak. · One version is the hidden reference: rate it 100. If several versions sound like the reference, rate them all 100. Move every slider.</small>'
+    showWaveform: false
+    enableLooping: true
+    reference: configs/listening_test_v4/audio/09c4922d174286e0.wav
+    createAnchor35: false
+    createAnchor70: false
+    stimuli:
+      proposed_crm_v2: configs/listening_test_v4/audio/ea4c797c50da34ab.wav
+      zhu2022: configs/listening_test_v4/audio/47dd6e1713bba0aa.wav
+      a2b_btpab: configs/listening_test_v4/audio/7172337f5315aef6.wav
+      anchor_lp3500: configs/listening_test_v4/audio/5e86713a651dae50.wav
+      anchor_foa_cardioid: configs/listening_test_v4/audio/bf7c8df06ca42aee.wav
+  - type: mushra
+    id: overall_marco__fortepian_1
+    name: 'Jakość ogólna · Overall quality — overall_marco__fortepian_1'
+    content: '<b>Jakość ogólna</b>: na ile każda wersja brzmi jak referencja, biorąc pod uwagę wszystko: barwę, kierunki, eksternalizację i artefakty.<br/><b>Overall quality</b>: how close each version sounds to the reference, considering everything: tone colour, directions, externalisation and artefacts.<br/><br/><small>Jedna z wersji jest ukrytą referencją: oceń ją na 100. Jeśli kilka wersji brzmi jak referencja, oceń je wszystkie na 100. Przesuń każdy suwak. · One version is the hidden reference: rate it 100. If several versions sound like the reference, rate them all 100. Move every slider.</small>'
+    showWaveform: false
+    enableLooping: true
+    reference: configs/listening_test_v4/audio/ebc9054c28a6bad9.wav
+    createAnchor35: false
+    createAnchor70: false
+    stimuli:
+      proposed_crm_v2: configs/listening_test_v4/audio/ac49bb42ab6dac84.wav
+      zhu2022: configs/listening_test_v4/audio/374090c0d634d1a3.wav
+      a2b_btpab: configs/listening_test_v4/audio/001905ac9bfe7488.wav
+      anchor_lp3500: configs/listening_test_v4/audio/8043710258e029bc.wav
+      anchor_foa_cardioid: configs/listening_test_v4/audio/471ff677db7f6264.wav
+  - type: mushra
+    id: overall_marco__acappella_1
+    name: 'Jakość ogólna · Overall quality — overall_marco__acappella_1'
+    content: '<b>Jakość ogólna</b>: na ile każda wersja brzmi jak referencja, biorąc pod uwagę wszystko: barwę, kierunki, eksternalizację i artefakty.<br/><b>Overall quality</b>: how close each version sounds to the reference, considering everything: tone colour, directions, externalisation and artefacts.<br/><br/><small>Jedna z wersji jest ukrytą referencją: oceń ją na 100. Jeśli kilka wersji brzmi jak referencja, oceń je wszystkie na 100. Przesuń każdy suwak. · One version is the hidden reference: rate it 100. If several versions sound like the reference, rate them all 100. Move every slider.</small>'
+    showWaveform: false
+    enableLooping: true
+    reference: configs/listening_test_v4/audio/387ed29e2ed7b8a1.wav
+    createAnchor35: false
+    createAnchor70: false
+    stimuli:
+      proposed_crm_v2: configs/listening_test_v4/audio/9fcc20481a0ff776.wav
+      zhu2022: configs/listening_test_v4/audio/fd3e4aea800eeea3.wav
+      a2b_btpab: configs/listening_test_v4/audio/0e85d05fafab004e.wav
+      anchor_lp3500: configs/listening_test_v4/audio/078c2f0e93cd59c7.wav
+      anchor_foa_cardioid: configs/listening_test_v4/audio/5f626b3ccc16223d.wav
+  - type: mushra
+    id: overall_marco__mowa_m60
+    name: 'Jakość ogólna · Overall quality — overall_marco__mowa_m60'
+    content: '<b>Jakość ogólna</b>: na ile każda wersja brzmi jak referencja, biorąc pod uwagę wszystko: barwę, kierunki, eksternalizację i artefakty.<br/><b>Overall quality</b>: how close each version sounds to the reference, considering everything: tone colour, directions, externalisation and artefacts.<br/><br/><small>Jedna z wersji jest ukrytą referencją: oceń ją na 100. Jeśli kilka wersji brzmi jak referencja, oceń je wszystkie na 100. Przesuń każdy suwak. · One version is the hidden reference: rate it 100. If several versions sound like the reference, rate them all 100. Move every slider.</small>'
+    showWaveform: false
+    enableLooping: true
+    reference: configs/listening_test_v4/audio/7289ef5133656dca.wav
+    createAnchor35: false
+    createAnchor70: false
+    stimuli:
+      proposed_crm_v2: configs/listening_test_v4/audio/43b6ded8be11ccdc.wav
+      zhu2022: configs/listening_test_v4/audio/822f86f10f488154.wav
+      a2b_btpab: configs/listening_test_v4/audio/23f3316a6daa0679.wav
+      anchor_lp3500: configs/listening_test_v4/audio/f4d916cb5e26efc7.wav
+      anchor_foa_cardioid: configs/listening_test_v4/audio/76de51638d459589.wav
+  - type: mushra
+    id: overall_marco__kongi_m30
+    name: 'Jakość ogólna · Overall quality — overall_marco__kongi_m30'
+    content: '<b>Jakość ogólna</b>: na ile każda wersja brzmi jak referencja, biorąc pod uwagę wszystko: barwę, kierunki, eksternalizację i artefakty.<br/><b>Overall quality</b>: how close each version sounds to the reference, considering everything: tone colour, directions, externalisation and artefacts.<br/><br/><small>Jedna z wersji jest ukrytą referencją: oceń ją na 100. Jeśli kilka wersji brzmi jak referencja, oceń je wszystkie na 100. Przesuń każdy suwak. · One version is the hidden reference: rate it 100. If several versions sound like the reference, rate them all 100. Move every slider.</small>'
+    showWaveform: false
+    enableLooping: true
+    reference: configs/listening_test_v4/audio/60fcde90332548d3.wav
+    createAnchor35: false
+    createAnchor70: false
+    stimuli:
+      proposed_crm_v2: configs/listening_test_v4/audio/bbb1382caa8fc860.wav
+      zhu2022: configs/listening_test_v4/audio/cbcdfe90cf641c91.wav
+      a2b_btpab: configs/listening_test_v4/audio/4c3416410ccb20ef.wav
+      anchor_lp3500: configs/listening_test_v4/audio/2912caa4f4909bd8.wav
+      anchor_foa_cardioid: configs/listening_test_v4/audio/b95844fe212e0e50.wav
+-
+  - random
+  - type: mushra
+    id: overall_zhu__zhu_002_repeat
+    name: 'Jakość ogólna · Overall quality — overall_zhu__zhu_002_repeat'
+    content: '<b>Jakość ogólna</b>: na ile każda wersja brzmi jak referencja, biorąc pod uwagę wszystko: barwę, kierunki, eksternalizację i artefakty.<br/><b>Overall quality</b>: how close each version sounds to the reference, considering everything: tone colour, directions, externalisation and artefacts.<br/><br/><small>Jedna z wersji jest ukrytą referencją: oceń ją na 100. Jeśli kilka wersji brzmi jak referencja, oceń je wszystkie na 100. Przesuń każdy suwak. · One version is the hidden reference: rate it 100. If several versions sound like the reference, rate them all 100. Move every slider.</small>'
+    showWaveform: false
+    enableLooping: true
+    reference: configs/listening_test_v4/audio/30fc93e2ccc95c48.wav
+    createAnchor35: false
+    createAnchor70: false
+    stimuli:
+      proposed_crm_v2: configs/listening_test_v4/audio/45c45a689aa36e9e.wav
+      zhu2022: configs/listening_test_v4/audio/c154100982c8f09b.wav
+      a2b_btpab: configs/listening_test_v4/audio/d29615fc74e7e08d.wav
+      anchor_lp3500: configs/listening_test_v4/audio/b453ac6ff6d688b8.wav
+      anchor_foa_cardioid: configs/listening_test_v4/audio/11160405a7006836.wav
+  - type: mushra
+    id: overall_marco__kwartet_1_repeat
+    name: 'Jakość ogólna · Overall quality — overall_marco__kwartet_1_repeat'
+    content: '<b>Jakość ogólna</b>: na ile każda wersja brzmi jak referencja, biorąc pod uwagę wszystko: barwę, kierunki, eksternalizację i artefakty.<br/><b>Overall quality</b>: how close each version sounds to the reference, considering everything: tone colour, directions, externalisation and artefacts.<br/><br/><small>Jedna z wersji jest ukrytą referencją: oceń ją na 100. Jeśli kilka wersji brzmi jak referencja, oceń je wszystkie na 100. Przesuń każdy suwak. · One version is the hidden reference: rate it 100. If several versions sound like the reference, rate them all 100. Move every slider.</small>'
+    showWaveform: false
+    enableLooping: true
+    reference: configs/listening_test_v4/audio/724d29b56554ca95.wav
+    createAnchor35: false
+    createAnchor70: false
+    stimuli:
+      proposed_crm_v2: configs/listening_test_v4/audio/cdc9322a951946ca.wav
+      zhu2022: configs/listening_test_v4/audio/c67c73c7c9e1bbfb.wav
+      a2b_btpab: configs/listening_test_v4/audio/e22d55183e23d1ef.wav
+      anchor_lp3500: configs/listening_test_v4/audio/50c2e7448aed412f.wav
+      anchor_foa_cardioid: configs/listening_test_v4/audio/49aee2df5efe6373.wav
+- type: finish
+  name: 'Dziękujemy · Thank you'
+  content: 'Wypełnij ankietę i kliknij „Send Results”. To już koniec testu, dziękujemy za udział! Jeśli wysłanie się nie uda, plik z wynikami zapisze się w folderze Pobrane: wyślij go na adres bartlomiej.mroz@pg.edu.pl. · Fill in the questionnaire and click "Send Results". This is the end of the test, thank you for taking part! If sending fails, a file with your results is saved in your Downloads folder: please email it to bartlomiej.mroz@pg.edu.pl.'
+  showResults: false
+  writeResults: true
+  showErrors: false
+  questionnaire:
+  - type: likert
+    name: age
+    label: 'Wiek · Age'
+    response:
+    - value: '18-24'
+      label: '18–24'
+    - value: '25-34'
+      label: '25–34'
+    - value: '35-44'
+      label: '35–44'
+    - value: '45-54'
+      label: '45–54'
+    - value: '55+'
+      label: '55+'
+    - value: na
+      label: 'Wolę nie podawać · Prefer not to say'
+  - type: likert
+    name: hearing
+    label: 'Stwierdzone problemy ze słuchem · Known hearing impairment'
+    response:
+    - value: 'no'
+      label: 'Nie · No'
+    - value: 'yes'
+      label: 'Tak · Yes'
+    - value: unsure
+      label: 'Nie wiem · Not sure'
+    - value: na
+      label: 'Wolę nie podawać · Prefer not to say'
+  - type: likert
+    name: music
+    label: 'Doświadczenie muzyczne · Music experience'
+    response:
+    - value: none
+      label: 'Brak · None'
+    - value: hobby
+      label: Hobby
+    - value: education
+      label: 'Edukacja muzyczna · Music education'
+    - value: professional
+      label: 'Zawodowo · Professional'
+  - type: likert
+    name: audio
+    label: 'Doświadczenie z realizacją dźwięku · Audio engineering experience'
+    response:
+    - value: none
+      label: 'Brak · None'
+    - value: hobby
+      label: Hobby
+    - value: student
+      label: Student
+    - value: professional
+      label: 'Zawodowo / badania · Professional / research'
+  - type: likert
+    name: spatial
+    label: 'Doświadczenie z dźwiękiem przestrzennym / binauralnym · Spatial / binaural audio experience'
+    response:
+    - value: none
+      label: 'Brak · None'
+    - value: some
+      label: 'Okazjonalnie · Occasional'
+    - value: regular
+      label: 'Regularnie · Regular'
+  - type: likert
+    name: tests
+    label: 'Wcześniejsze testy odsłuchowe · Previous listening tests'
+    response:
+    - value: '0'
+      label: '0'
+    - value: '1-3'
+      label: '1–3'
+    - value: '4+'
+      label: '4+'
+  - type: likert
+    name: headphones
+    label: 'Typ słuchawek · Headphone type'
+    response:
+    - value: over_open
+      label: 'Wokółuszne otwarte · Over-ear open'
+    - value: over_closed
+      label: 'Wokółuszne zamknięte · Over-ear closed'
+    - value: on_ear
+      label: 'Nauszne · On-ear'
+    - value: in_ear
+      label: 'Douszne przewodowe · In-ear wired'
+    - value: bluetooth
+      label: 'Bezprzewodowe nauszne lub wokółuszne (Bluetooth) · Wireless on-/over-ear (Bluetooth)'
+    - value: bluetooth_in_ear
+      label: 'Douszne bezprzewodowe (Bluetooth) · In-ear wireless (Bluetooth)'
+    - value: speakers
+      label: 'Głośniki · Loudspeakers'
+    - value: other
+      label: 'Inne · Other'
+  - type: text
+    name: headphone_model
+    label: 'Model słuchawek · Headphone model'
+    optional: true
+  - type: likert
+    name: spatial_processing
+    label: 'Dźwięk przestrzenny, wirtualny surround lub śledzenie ruchu głowy podczas testu · Spatial audio, virtual surround or head tracking during the test'
+    response:
+    - value: 'off'
+      label: 'Wyłączone · Off'
+    - value: 'on'
+      label: 'Włączone · On'
+    - value: unknown
+      label: 'Nie wiem · Don''t know'
+  - type: likert
+    name: environment
+    label: 'Otoczenie · Listening environment'
+    response:
+    - value: quiet
+      label: 'Ciche pomieszczenie · Quiet room'
+    - value: some_noise
+      label: 'Trochę hałasu · Some noise'
+    - value: noisy
+      label: 'Głośno · Noisy'
+  - type: text
+    name: browser_device
+    label: 'Przeglądarka i komputer · Browser and computer (np. / e.g. Chrome, Windows laptop)'
+    optional: true
+  - type: long_text
+    name: comments
+    label: 'Uwagi · Comments'
+    optional: true

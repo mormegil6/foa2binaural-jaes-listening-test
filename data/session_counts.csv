@@ -1,0 +1,11 @@
+variable,level,n,value
+browser_family,chromium,29,
+browser_family,firefox,14,
+browser_family,safari,6,
+browser_family,not_named,3,
+sample_rate_khz,44.1,8,
+sample_rate_khz,48,43,
+sample_rate_khz,88.2,1,
+pilot_sessions,other_test_ids,12,
+collection_date,first,,2026-10-28
+collection_date,last,,2026-11-22

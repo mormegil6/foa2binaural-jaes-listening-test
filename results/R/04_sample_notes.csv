@@ -1,0 +1,4 @@
+note
+"Headphones: 4 of the 31 kept listeners who chose a wired headphone type named a model that is Bluetooth-only or mainly Bluetooth (also plays over a cable, so the answer may still be right: 4; Bluetooth-only: 0; unclear: 0). Wired answers without a model: 2. The wired robustness subset of the analysis plan (a wired type and spatial processing off; confirmatory_wired.csv) has 31 listeners and includes 4 of these; without them it would have 27 listeners."
+"Browser and sample rate: counts over all 52 published sessions, not over the kept listeners (the public data hold them only as counts). The browser is derived from a free-text answer, so only the family is reliable; sessions that named no browser: 3."
+Time on the rating pages (rating_min) includes the training and repeated pages; there is no total session time in the data.

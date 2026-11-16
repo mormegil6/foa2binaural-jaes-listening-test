@@ -1,0 +1,6 @@
+term,estimate,ci95_lo,ci95_hi,chisq,df,p,method
+"position, common slope (points per page)",0.35879169993490084,0.13360601739042968,0.583977382479372,9.720547468699806,1,0.001822192291829856,"ML fits, LRT; slopes with Wald 95% CI"
+system x position (do the system differences drift?),,,,0.8303134705674893,2,0.6602367901942378,"ML fits, LRT; slopes with Wald 95% CI"
+slope for CRM-v2 (points per page),0.23437980941339448,-0.15536455488627093,0.6241241737130598,,,0.23853369912749117,"ML fits, LRT; slopes with Wald 95% CI"
+slope for Zhu U-Net (points per page),0.4903296993091748,0.10058533500950934,0.8800740636088402,,,0.013671068015877485,"ML fits, LRT; slopes with Wald 95% CI"
+slope for A2B (points per page),0.35165876857265166,-0.03808559572701381,0.7414031328723172,,,0.07698780408921418,"ML fits, LRT; slopes with Wald 95% CI"

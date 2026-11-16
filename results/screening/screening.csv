@@ -1,0 +1,53 @@
+participant_id,test_id,uuid,source,test_pages,valid_pages,invalid_pages,invalid_reasons,headphone_check,ref_below_90,mid_anchor_above_90,repeat_abs_diff,status,reasons,flags,headphones,spatial_processing,total_min,rating_min
+L001,foa2bin_v4,L001,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,11.4,kept,,,over_open,off,,18.7
+L002,foa2bin_v4,L002,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",2/12 (2 confusions),n/a,12.5,kept,,fails the strict BS.1534 hidden-reference limit (15%),bluetooth,off,,23.1
+L003,foa2bin_v4,L003,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,14.9,kept,,,over_closed,off,,13.2
+L004,foa2bin_v4,L004,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,6.4,kept,,,over_open,off,,135.1
+L005,foa2bin_v4,L005,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",4/12 (2 confusions),n/a,10.0,kept,,fails the strict BS.1534 hidden-reference limit (15%),bluetooth,off,,16.6
+L006,foa2bin_v4,L006,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,19.3,kept,,,over_closed,off,,30.7
+L007,foa2bin_v4,L007,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",1/12 (1 confusions),n/a,14.9,kept,,,over_open,off,,23.8
+L008,foa2bin_v4,L008,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",1/12 (1 confusions),n/a,11.4,kept,,,over_closed,off,,24.9
+L009,foa2bin_v4,L009,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 5/6, attempts 2)",2/12 (2 confusions),n/a,18.2,kept,,fails the strict BS.1534 hidden-reference limit (15%),other,off,,17.4
+L010,foa2bin_v4,L010,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 5/6, attempts 1)",1/12 (1 confusions),n/a,12.3,kept,,,bluetooth,off,,59.0
+L011,foa2bin_v4,L011,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,19.3,kept,,,over_closed,off,,16.8
+L012,foa2bin_v4,L012,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,9.5,kept,,,bluetooth_in_ear,off,,27.9
+L013,foa2bin_v4,L013,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,13.0,kept,,,bluetooth_in_ear,off,,22.7
+L014,foa2bin_v4,L014,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",2/12,n/a,8.4,kept,,fails the strict BS.1534 hidden-reference limit (15%),other,off,,28.9
+L015,foa2bin_v4,L015,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",1/12 (1 confusions),n/a,13.0,kept,,,bluetooth,off,,32.8
+L016,foa2bin_v4,L016,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,14.9,kept,,,bluetooth,off,,16.5
+L017,foa2bin_v4,L017,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,16.5,kept,,,over_open,off,,23.0
+L018,foa2bin_v4,L018,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,6.7,kept,,,over_open,off,,21.7
+L019,foa2bin_v4,L019,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,15.8,kept,,,over_closed,off,,13.3
+L020,foa2bin_v4,L020,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,6.7,kept,,,on_ear,off,,24.5
+L021,foa2bin_v4,L021,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 5/6, attempts 2)",3/12 (3 confusions),n/a,9.9,kept,,fails the strict BS.1534 hidden-reference limit (15%),bluetooth,off,,33.6
+L022,foa2bin_v4,L022,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,8.0,kept,,,over_closed,off,,22.5
+L023,foa2bin_v4,L023,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,9.8,kept,,,over_closed,off,,18.8
+L025,foa2bin_v4,L025,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",1/12 (1 confusions),n/a,8.1,kept,,,bluetooth_in_ear,off,,23.4
+L026,foa2bin_v4,L026,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,17.0,kept,,,over_closed,off,,32.9
+L028,foa2bin_v4,L028,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,13.2,kept,,,over_closed,off,,19.5
+L030,foa2bin_v4,L030,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,10.2,kept,,,over_closed,off,,21.2
+L031,foa2bin_v4,L031,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",1/12 (1 confusions),n/a,19.8,kept,,,on_ear,off,,38.0
+L032,foa2bin_v4,L032,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",1/12 (1 confusions),n/a,8.0,kept,,,over_open,off,,20.3
+L033,foa2bin_v4,L033,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",1/12 (1 confusions),n/a,22.9,kept,,unreliable: repeat |diff| 22.9 > 20,over_open,off,,36.9
+L034,foa2bin_v4,L034,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,18.8,kept,,,bluetooth,off,,11.3
+L035,foa2bin_v4,L035,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",6/12 (6 confusions),n/a,14.3,kept,,fails the strict BS.1534 hidden-reference limit (15%),on_ear,off,,10.9
+L036,foa2bin_v4,L036,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 2)",1/12,n/a,14.6,kept,,,bluetooth_in_ear,off,,13.9
+L037,foa2bin_v4,L037,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",5/12 (4 confusions),n/a,13.2,kept,,fails the strict BS.1534 hidden-reference limit (15%),on_ear,off,,9.4
+L038,foa2bin_v4,L038,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",2/12 (2 confusions),n/a,21.1,kept,,fails the strict BS.1534 hidden-reference limit (15%); unreliable: repeat |diff| 21.1 > 20,over_open,off,,27.3
+L039,foa2bin_v4,L039,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,19.2,kept,,,over_closed,off,,44.2
+L041,foa2bin_v4,L041,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 5/6, attempts 1)",0/12,n/a,9.7,kept,,,over_closed,off,,34.3
+L042,foa2bin_v4,L042,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",1/12 (1 confusions),n/a,15.4,kept,,,bluetooth,off,,14.8
+L043,foa2bin_v4,L043,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 5/6, attempts 1)",0/12,n/a,14.7,kept,,,over_open,off,,45.3
+L044,foa2bin_v4,L044,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",1/12 (1 confusions),n/a,14.5,kept,,,over_open,off,,26.8
+L045,foa2bin_v4,L045,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,8.6,kept,,,on_ear,off,,23.8
+L046,foa2bin_v4,L046,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,11.0,kept,,,over_open,off,,13.2
+L047,foa2bin_v4,L047,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,16.1,kept,,,over_closed,off,,16.2
+L048,foa2bin_v4,L048,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,11.3,kept,,,on_ear,off,,12.8
+L049,foa2bin_v4,L049,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",0/12,n/a,9.0,kept,,,over_closed,off,,30.9
+L050,foa2bin_v4,L050,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",2/12 (2 confusions),n/a,11.3,kept,,fails the strict BS.1534 hidden-reference limit (15%),bluetooth_in_ear,off,,33.7
+L051,foa2bin_v4,L051,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",1/12 (1 confusions),n/a,11.6,kept,,,bluetooth_in_ear,off,,23.7
+L024,foa2bin_v4,L024,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",12/12 (12 confusions),n/a,21.5,excluded,added rule (not in the analysis plan): hidden reference <10 on at least 50% of the valid test pages (12/12),fails the strict BS.1534 hidden-reference limit (15%); spatial processing unknown; unreliable: repeat |diff| 21.5 > 20,in_ear,unknown,,90.9
+L027,foa2bin_v4,L027,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",9/12 (6 confusions),n/a,16.9,excluded,"hidden reference <90 on 3/12 pages, not counting 6 confusion(s) with a version rated 90 or more",,over_closed,off,,65.0
+L029,foa2bin_v4,L029,ratings.csv,12,12,0,,"FAIL (L/R 0/4, antiphase 6/6, attempts 2)",0/12,n/a,13.2,excluded,headphone check failed,,over_open,off,,10.8
+L040,foa2bin_v4,L040,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 6/6, attempts 1)",1/12 (1 confusions),n/a,10.1,excluded,equipment: spatial_processing=on,,bluetooth,on,,21.8
+L052,foa2bin_v4,L052,ratings.csv,12,12,0,,"pass (L/R 4/4, antiphase 5/6, attempts 1)",8/12 (3 confusions),n/a,13.3,excluded,"hidden reference <90 on 5/12 pages, not counting 3 confusion(s) with a version rated 90 or more",,over_closed,off,,23.0

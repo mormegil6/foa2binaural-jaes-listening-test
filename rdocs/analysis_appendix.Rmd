@@ -1,0 +1,407 @@
+---
+title: "FOA-to-binaural listening test (JAES): analysis report, appendix"
+output:
+  github_document:
+    toc: true
+    toc_depth: 2
+    number_sections: false
+    md_extensions: -implicit_figures-tex_math_single_backslash
+    html_preview: true
+---
+
+```{r common, child = "_common.Rmd"}
+```
+
+The analyses below supplement the main report (`analysis_report.md`): further checks, the expertise split, the mixed models and the stimulus measures. They use the same data and the same kept listeners.
+
+# A1 Further checks (not in the analysis plan)
+
+```{r further-checks}
+pos_txt <- if (is.null(tab_position)) {
+  "Not checked: the page order recovered from data/ratings.csv failed its check (training pages first, repeats last), or a page was missing."
+} else {
+  pos_c <- pos_row("common slope"); pos_sx <- pos_row("system x position")
+  sprintf(paste(
+    "scores_long.csv has no page order, but data/ratings.csv lists each session's pages in the order shown (in every",
+    "kept session the training pages come first and the repeats last, as the config requires). Added to M1, the",
+    "test-page position (1-%d) has a common slope of %s points per page %s (LRT chi2(%d) = %s, p %s), about %s points",
+    "from the first to the last test page. The system differences %s with position (system x position chi2(%d) = %s,",
+    "p %s)."),
+    max(d3_pos$position), fs1(pos_c$estimate, 2), ci_txt(pos_c$ci95_lo, pos_c$ci95_hi, 2), pos_c$df, f1(pos_c$chisq),
+    p_txt(pos_c$p), fs1(pos_c$estimate * (max(d3_pos$position) - 1)),
+    if (pos_sx$p < 0.05) "change" else "do not change detectably", pos_sx$df, f1(pos_sx$chisq), p_txt(pos_sx$p))
+}
+```
+
+- **R port of the confirmatory test.** `01_data.R` ports `scipy.stats.wilcoxon` to R, because R's own test treats ties differently.[^results-2] Unlike the Python scripts, the port also ties differences that are equal but differ in the last floating-point digits. `r model_notes[["wilcoxon_port"]]` The cardioid comparison and the player check below use this port.
+- **Web player update.** The update fixed a rare fault inherited from webMUSHRA. Sometimes, when a listener switched versions just before the automatic fade at the end of the loop, the previous version kept playing while the new one was shown as selected. The update also removed a script error raised while the test loaded. This error could leave an error notice on screen for the whole session. The fixed player went live on the site on `r format(player_info$update, "%Y-%m-%d at %H:%M UTC")`. The test page loads the player once, when it opens. So the player a session ran depends on when the session started, and the start time is not recorded. `data/sessions.csv` counts a session as having run the fixed player only if its latest possible start lies at least `r player_info$cache_min` min after the update.[^results-3] By this rule `r player_info$n_original` kept sessions ran the original player and `r player_info$n_fixed` the fixed one`r if (player_info$n_unknown) sprintf(" (%d without a completion time)", player_info$n_unknown) else ""`. `r if (is.null(tab_player)) "There is nothing to compare yet. Once sessions with the fixed player are in, this section reruns the confirmatory tests on the original-player sessions and compares the decisions." else sprintf("On the %d original-player sessions, %d of %d confirmatory decisions are the same as with all listeners (table below).", player_info$n_original, sum(tab_player$same_decision), nrow(tab_player))`
+- **Page position.** `r pos_txt`
+
+[^results-2]: R's `wilcox.test()` switches to the normal approximation when two listener means tie. `scipy.stats.wilcoxon` keeps its exact null distribution, which ignores the ties.
+
+[^results-3]: The latest possible start is the completion time minus the time on the rating pages. The minimum gap after the update allows for the time the site's pages could stay cached. The time on the other pages is not recorded, so the true start is earlier than this bound.
+
+```{r player-table}
+if (!is.null(tab_player)) {
+  tab_player %>%
+    transmute(Dataset = dataset_label, Comparison = cmp_label(comparison), n, `Mean diff.` = mean_diff,
+              `p (Holm)` = fmt_p(p_holm), `p (Holm), all listeners` = fmt_p(all_p_holm),
+              `Same decision` = if_else(same_decision, "yes", "NO")) %>%
+    kb(caption = "Confirmatory tests on the sessions that ran the original web player.")
+}
+```
+
+# A2 Exploratory: listener expertise
+
+```{r expertise}
+# "Expert" here = audio engineering experience "professional / research" in the questionnaire. This is the
+# report's own split, not one from the analysis plan (tab_expertise, 04_sample.R).
+n_larger    <- sum(tab_expertise$expert_larger_abs_median)
+n_same_sign <- sum(tab_expertise$same_sign)
+n_ci_excl   <- sum(tab_expertise$ci_excludes_0, na.rm = TRUE)
+```
+
+This section compares listeners who reported professional or research experience in audio engineering (n = `r unique(tab_expertise$n_expert)`) with all others (n = `r unique(tab_expertise$n_other)`). The split is descriptive only, since no test was planned for it. The expert group shows the larger absolute median difference in `r n_larger` of `r nrow(tab_expertise)` comparisons. The sign is the same in both groups in `r n_same_sign` of `r nrow(tab_expertise)`. The 95% CI of the group difference[^results-4] excludes zero in `r n_ci_excl` of `r nrow(tab_expertise)` comparisons. So `r if (n_ci_excl == 0) "none of the group differences is distinguishable from zero with these group sizes" else if (n_ci_excl == 1) "only that difference is distinguishable from zero with these group sizes" else "only those differences are distinguishable from zero with these group sizes"`.
+
+[^results-4]: The group difference is experts minus others, in the mean paired difference, with a Welch interval.
+
+```{r expertise-table}
+tab_expertise %>%
+  transmute(Dataset = label_ds(dataset), Comparison = paste("CRM-v2 vs", label_cond(other)),
+            `Experts: n` = n_expert, `Experts: median diff.` = median_expert,
+            `Others: n` = n_other, `Others: median diff.` = median_other,
+            `Mean diff., experts minus others [95% CI]` = paste(fs1(diff_mean), ci_txt(diff_lo, diff_hi))) %>%
+  kb(caption = paste("Paired difference (proposed minus comparison, listener means) by self-reported audio engineering",
+                     "experience; the last column compares the group means (Welch t interval)."))
+```
+
+
+# A3 Mixed models
+
+All models use the page-level ratings. The reference levels are the proposed system and the Zhu dataset. The linear models are fitted with REML (restricted maximum likelihood). Their tests use Kenward-Roger degrees of freedom (df), a small-sample correction.
+
+- **M1**: the mixed model of the analysis plan, the same as in the Python report. It has the three systems and crossed random intercepts for listener, listener x system, clip and clip x system. A random intercept gives each listener, clip or combination its own shift in level. The plan was fixed before data collection. It lists M1 under "Exploratory: these are reported, but no claim rests on them"; the main report uses M1 as the primary analysis (Section 4.2).[^models-1]
+- **M1_ds** (sensitivity): M1 with a separate clip x system variance for each dataset.
+- **M3** (sensitivity): M1_ds with two more intercepts. A page intercept (listener x clip) lets the six versions on a page share that page's scale use. A listener x system x dataset intercept lets a listener's system preference differ between the datasets.
+- **M2 and M2_ds** (exploratory): M1 and M1_ds with the FOA cardioid decode as a fourth level.
+- **Beta GLMM and ordered beta GLMM** (bounded-scale checks): generalised linear mixed models with a logit link and M1's random part. The beta GLMM needs the scores squeezed into (0, 1). The ordered beta model takes 0 and 100 as they are.
+
+[^models-1]: Kenward-Roger df and Holm-adjusted emmeans contrasts are R additions to the plan.
+
+## A3.1 M1: fixed effects
+
+```{r m1-fixed}
+tab_m1_fixed %>%
+  transmute(Term = label, Estimate = estimate, SE = se, `df (KR)` = df, t, p = fmt_p(p),
+            `95% CI` = ci_txt(ci95_lo, ci95_hi), `Python estimate` = python_estimate) %>%
+  kb(caption = sprintf("M1 fixed effects (%d ratings, %d listeners).", nrow(d3), n_listeners))
+```
+
+The R fit reproduces the Python model.[^models-2] The largest difference is `r formatC(max(abs(tab_m1_fixed$diff_estimate)), format = "g", digits = 2)` points in the fixed effects and `r formatC(max(abs(tab_m1_fixed$diff_se)), format = "g", digits = 2)` in their standard errors. The p-values come from different methods: Kenward-Roger t here, Wald z in Python. M1 `r if (isSingular(m1)) "is singular" else "is not singular"` and gave `r if (conv_msgs(m1) == "none") "no convergence messages" else paste("convergence messages:", conv_msgs(m1))`.
+
+[^models-2]: The Python model was fitted with statsmodels.
+
+## A3.2 M1: estimated means and contrasts
+
+```{r m1-contrasts}
+tab_contrasts %>%
+  transmute(Dataset = dataset_label, Comparison = cmp_label(comparison), Estimate = estimate,
+            `95% CI` = ci_txt(ci95_lo, ci95_hi), `df (KR)` = df, t = statistic, `p (Holm)` = fmt_p(p_holm),
+            `Wilcoxon p (Holm)` = fmt_p(wilcoxon_p_holm),
+            `Listeners higher / lower / tied` = sprintf("%d / %d / %d", n_proposed_higher, n_baseline_higher, n_tie)) %>%
+  kb(caption = sprintf("M1 contrasts (emmeans), proposed minus baseline within each dataset; Holm correction over the %d contrasts.",
+                       nrow(tab_contrasts)),
+     format.args = list(nsmall = 1))   # one decimal even when every df rounds to a whole number
+ci_ratio_rng <- range(ci_ratio)
+n_same_dec <- sum((tab_contrasts$p_holm < 0.05) == (tab_contrasts$wilcoxon_p_holm < 0.05))
+```
+
+`r if (m1_equals_raw) "The estimated means equal the raw cell means (balanced design), so the contrast estimates equal the Wilcoxon mean differences." else check_fail("The design is no longer balanced (a page was dropped), so the M1 estimates differ slightly from the Wilcoxon mean differences.")` The decision at 0.05 matches the confirmatory test in `r n_same_dec` of `r nrow(tab_contrasts)` comparisons. The M1 confidence intervals (CIs) are `r f1(ci_ratio_rng[1])` to `r f1(ci_ratio_rng[2])` times as wide as the bootstrap CIs. The reason is that M1 treats the `r n_distinct(d3$clip[d3$dataset == "zhu"])` clips of each dataset as a sample, through the clip x system variance. The Wilcoxon tests treat them as fixed. M1 pools one clip x system variance over both datasets. The next section fits a separate one per dataset.
+
+## A3.3 Sensitivity of the M1 contrasts to the random part
+
+```{r sens-table}
+tab_contrasts_sens %>%
+  arrange(factor(dataset, ds_levels), comparison, factor(model, names(sens_models))) %>%
+  transmute(Dataset = dataset_label, Comparison = cmp_label(comparison), Model = model_label, Estimate = estimate,
+            `95% CI` = ci_txt(ci95_lo, ci95_hi), SE = se, `df (KR)` = df, `p (Holm)` = fmt_p(p_holm),
+            `Same decision as M1` = if_else(same_decision_as_m1, "yes", "NO")) %>%
+  kb(caption = sprintf("CRM-v2 minus baseline under %d random-effects structures (Holm over the %d contrasts of each model).",
+                       n_distinct(tab_contrasts_sens$model), nrow(tab_contrasts)))
+kb(tab_lrt %>% transmute(Test = test, Method = method, chi2 = chisq, df,
+                         p = fmt_p(p_used), `p is` = if_else(is.na(p_boundary), "ordinary chi2", "boundary-corrected (half)")),
+   caption = "Likelihood-ratio tests of the random part.")
+ds_sd <- function(model, ds) sd_of(model, sprintf("clip:system (%s)", ds))
+zhu_more <- ds_sd("M1_ds", "zhu") > ds_sd("M1_ds", "marco")
+ds_more  <- if (zhu_more) c("Zhu", "3D-MARCo") else c("3D-MARCo", "Zhu")   # the dataset whose clips vary more, first
+lrt_word <- function(p) if (p < 0.05) "supported" else "not clearly supported"
+```
+
+- **Clip x system variance per dataset (M1_ds).** The `r ds_more[1]` clips vary more than the `r ds_more[2]` clips. The clip x system SD is `r f1(ds_sd("M1_ds", "zhu"))` points on Zhu and `r f1(ds_sd("M1_ds", "marco"))` points on 3D-MARCo. M1 pools them at `r f1(sqrt(v[["clip_x_system"]]))`. The separate variances are `r lrt_word(lrt_ds$p_used)` by the data (LRT, a REML likelihood-ratio test: chi2(`r lrt_ds$df`) = `r f1(lrt_ds$chisq, 2)`, p `r p_txt(lrt_ds$p_used)`). With separate variances, the `r ds_more[2]` CIs are narrower than in M1 and the `r ds_more[1]` CIs wider:
+  - proposed minus A2B on 3D-MARCo is `r fs1(sv("M1_ds", "marco", "A", "estimate"))` `r ci_txt(sv("M1_ds", "marco", "A", "ci95_lo"), sv("M1_ds", "marco", "A", "ci95_hi"))`, p_Holm `r p_txt(sv("M1_ds", "marco", "A", "p_holm"))` (M1: `r ci_txt(m1c("marco", "A", "ci95_lo"), m1c("marco", "A", "ci95_hi"))`, p_Holm `r p_txt(m1c("marco", "A", "p_holm"))`);
+  - proposed minus Zhu U-Net on Zhu widens to `r ci_txt(sv("M1_ds", "zhu", "Z", "ci95_lo"), sv("M1_ds", "zhu", "Z", "ci95_hi"))` with `r f1(sv("M1_ds", "zhu", "Z", "df"))` df (M1: `r ci_txt(m1c("zhu", "Z", "ci95_lo"), m1c("zhu", "Z", "ci95_hi"))`, `r f1(m1c("zhu", "Z", "df"))` df).
+
+  The Holm decision is the same as in M1 for `r sum(sens_ds$same_decision_as_m1)` of `r nrow(sens_ds)` contrasts.
+- **Page and listener x system x dataset (M3).** `r if (lrt_pg$p_used < 0.05 && lrt_lsd$p_used < 0.05) "Both terms are supported by the data" else sprintf("The page term is %s and the listener x system x dataset term is %s", lrt_word(lrt_pg$p_used), lrt_word(lrt_lsd$p_used))`. The page SD is `r f1(sd_of("M3", "listener:clip"))` points (chi2(`r lrt_pg$df`) = `r f1(lrt_pg$chisq)`, boundary p `r p_txt(lrt_pg$p_used)`)[^models-3]. The listener x system x dataset SD is `r f1(sd_of("M3", "listener:system:dataset"))` points (chi2(`r lrt_lsd$df`) = `r f1(lrt_lsd$chisq)`, boundary p `r p_txt(lrt_lsd$p_used)`). The listener x system SD drops from `r f1(sd_of("M1", "listener:system"))` to `r f1(sd_of("M3", "listener:system"))`. M3 `r if (isSingular(m3)) "is singular" else "is not singular"`. Its contrasts keep the M1 sign in `r sum(sens_m3$same_sign_as_m1)` of `r nrow(sens_m3)` comparisons and the Holm decision in `r sum(sens_m3$same_decision_as_m1)` of `r nrow(sens_m3)`.
+
+[^models-3]: A boundary p is the likelihood-ratio p-value halved, because the tested variance is zero under the null, which is the edge of its allowed range.
+
+## A3.4 CRM-v2 vs the cardioid decode (exploratory)
+
+This comparison is not in the analysis plan. It is analysed like the confirmatory ones. Within each dataset, a two-sided Wilcoxon signed-rank test compares the listener means, with Holm correction over the two datasets. M2_ds is the check over clips. Like M1_ds, it has a separate clip x system variance per dataset. M2, with one pooled variance as in M1, is shown for comparison.
+
+```{r cardioid-tables}
+pd_card <- pdiff %>% filter(other == ck("C"))
+holm_col <- sprintf("p (Holm, %d tests)", nrow(tab_cardioid_wilcoxon))   # one test per dataset
+tab_cardioid_wilcoxon %>%
+  left_join(pd_card %>% select(dataset, lo, hi), by = "dataset") %>%
+  transmute(Dataset = dataset_label, n, `Median diff. [95% CI]` = paste(fs1(median_diff), ci_txt(lo, hi)),
+            `Mean diff.` = mean_diff,
+            `Listeners higher / lower / tied` = sprintf("%d / %d / %d", n_proposed_higher, n_other_higher, n_tie),
+            `Rank-biserial r` = fmt_rb(rank_biserial), W, p = fmt_p(p), !!holm_col := fmt_p(p_holm)) %>%
+  kb(caption = "CRM-v2 minus cardioid decode: Wilcoxon signed-rank tests on listener means (R port of the Python test).")
+tab_contrasts_cardioid %>%
+  arrange(factor(dataset, ds_levels), desc(model)) %>%
+  transmute(Dataset = dataset_label, Model = model_label, Estimate = estimate, `95% CI` = ci_txt(ci95_lo, ci95_hi),
+            `df (KR)` = df, t = statistic, !!holm_col := fmt_p(p_holm)) %>%
+  kb(caption = "CRM-v2 minus cardioid decode over clips (mixed models).")
+```
+
+```{r cardioid-bullets, results = "asis"}
+card_bullet <- function(ds) {
+  pool_differs <- (m2c(ds, "p_holm", "M2") < 0.05) != (m2c(ds, "p_holm") < 0.05)
+  sprintf(paste(
+    "- **%s:** %d of %d listeners rated the proposed method higher and %d the cardioid decode%s; median difference %s",
+    "points %s, Wilcoxon p_Holm %s (%s). Over clips, M2_ds gives %s points %s, p_Holm %s; with one pooled clip x",
+    "system variance (M2) the CI is %s, p_Holm %s%s."),
+    ds_short[[ds]], cw(ds, "n_proposed_higher"), cw(ds, "n"), cw(ds, "n_other_higher"),
+    if (cw(ds, "n_tie") > 0) sprintf(" (%d tied)", cw(ds, "n_tie")) else "",
+    fs1(pd(ds, "C", "median")), ci_txt(pd(ds, "C", "lo"), pd(ds, "C", "hi")), p_txt(cw(ds, "p_holm")), sig(cw(ds, "p_holm")),
+    fs1(m2c(ds, "estimate")), ci_txt(m2c(ds, "ci95_lo"), m2c(ds, "ci95_hi")), p_txt(m2c(ds, "p_holm")),
+    ci_txt(m2c(ds, "ci95_lo", "M2"), m2c(ds, "ci95_hi", "M2")), p_txt(m2c(ds, "p_holm", "M2")),
+    if (pool_differs) ": whether the over-clips result reaches 0.05 depends on how the clip x system variance is modelled" else "")
+}
+cat(card_bullet("zhu"), card_bullet("marco"), sep = "\n")
+```
+
+## A3.5 Beta and ordered beta GLMMs (checks for the bounded scale)
+
+```{r beta-table}
+tab_contrasts_beta %>%
+  select(dataset_label, comparison, scale, estimate, ci95_lo, ci95_hi, p_holm, same_decision_as_m1) %>%
+  mutate(scale = if_else(scale == "odds ratio", "or", "pts")) %>%
+  pivot_wider(names_from = scale, values_from = c(estimate, ci95_lo, ci95_hi, p_holm, same_decision_as_m1)) %>%
+  transmute(Dataset = dataset_label, Comparison = cmp_label(comparison),
+            `Odds ratio [95% CI]` = sprintf("%.2f [%.2f, %.2f]", estimate_or, ci95_lo_or, ci95_hi_or),
+            `Points, typical listener and clip [95% CI]` = paste(fs1(estimate_pts), ci_txt(ci95_lo_pts, ci95_hi_pts)),
+            `p (Holm)` = fmt_p(p_holm_or), `Same decision as M1` = if_else(same_decision_as_m1_or, "yes", "NO")) %>%
+  kb(caption = "Beta GLMM contrasts, CRM-v2 vs baseline. Odds ratio > 1 favours CRM-v2.")
+beta_or_rows <- tab_contrasts_beta %>% filter(scale == "odds ratio")
+```
+
+The beta GLMM converged (`r if (isTRUE(m_beta$sdr$pdHess)) "positive-definite Hessian" else "Hessian NOT positive definite"`; precision phi = `r f1(sigma(m_beta), 2)`).[^models-5] It agrees with M1 in sign for `r sum(beta_or_rows$same_sign_as_m1)` of `r nrow(beta_or_rows)` contrasts and in the Holm decision for `r sum(beta_or_rows$same_decision_as_m1)` of `r nrow(beta_or_rows)`. The values on the points scale are for a typical listener and clip, with the random effects at zero. They are not population means.
+
+[^models-5]: A positive-definite Hessian means the fit reached a proper optimum. Phi is the beta precision: higher values mean less spread around the mean.
+
+The squeeze puts every rating of 100 (`r pct_txt(mean(d3$score == 100), 1)` of the ratings) on one value. This pile-up is why the per-cell uniformity check below fails. The result could also depend on the arbitrary squeeze constant. The ordered beta GLMM avoids the squeeze. It adds separate probabilities for ratings of exactly 0 and exactly 100 (point masses) to the beta part. It `r if (m_ordbeta$fit$convergence == 0 && isTRUE(m_ordbeta$sdr$pdHess)) "converged with a positive-definite Hessian" else "did NOT converge cleanly"`. It agrees with M1 in sign for `r sum(tab_contrasts_ordbeta$same_sign_as_m1)` of `r nrow(tab_contrasts_ordbeta)` contrasts and in the Holm decision for `r sum(tab_contrasts_ordbeta$same_decision_as_m1)` of `r nrow(tab_contrasts_ordbeta)`.
+
+```{r ordbeta-table}
+tab_contrasts_ordbeta %>%
+  transmute(Dataset = dataset_label, Comparison = cmp_label(comparison), `Log odds [95% CI]` = paste(fs1(estimate, 2), ci_txt(ci95_lo, ci95_hi, 2)),
+            z = statistic, `p (Holm)` = fmt_p(p_holm), `Same decision as M1` = if_else(same_decision_as_m1, "yes", "NO")) %>%
+  kb(caption = "Ordered beta GLMM contrasts, proposed minus baseline on the logit scale (> 0 favours the proposed method).")
+```
+
+## A3.6 Variance components
+
+```{r varcomp}
+tab_varcomp %>%
+  transmute(Component = label, Variance = variance, SD = sd, `Share of total` = pct_txt(share_of_total),
+            `Python variance` = python_variance) %>%
+  kb(caption = "M1 variance components.")
+kb(tab_icc %>% transmute(ICC = icc, Meaning = meaning, Value = value), digits = 2,
+   caption = "Intraclass correlations from the M1 variance components.")
+lrt_cs <- tab_lrt[1, ]
+vc_order <- tab_varcomp %>% arrange(desc(variance))
+```
+
+The `r tolower(vc_order$label[1])` variance is the largest component, followed by `r tolower(vc_order$label[2])`. The clip x system variance has an SD of `r f1(sqrt(v[["clip_x_system"]]))` points. Estimated separately, the SD is `r f1(ds_sd("M1_ds", "zhu"))` on Zhu and `r f1(ds_sd("M1_ds", "marco"))` on 3D-MARCo. This variance means that system differences vary between clips. Dropping it worsens the fit: chi2(`r lrt_cs$df`) = `r f1(lrt_cs$chisq)`, boundary-corrected p `r p_txt(lrt_cs$p_boundary)`.[^models-4] Section 5 of the main report shows this clip dependence.
+
+[^models-4]: This is a likelihood-ratio test on maximum-likelihood (ML) refits. The boundary-corrected p is half the naive p; RLRsim is not installed.
+
+## A3.7 Diagnostics
+
+```{r ceiling-table}
+ceil_sorted <- tab_ceiling %>% arrange(dataset, condition)
+ceil_sorted %>%
+  transmute(Condition = condition_label, Ratings = n, Mean = mean, `At 100` = pct_txt(share_100),
+            `>= 90` = pct_txt(share_ge_90), `At 0` = pct_txt(share_0)) %>%
+  kb_ds(ceil_sorted$dataset, caption = "Ratings at the ends of the scale (page level, kept listeners, repeats not included).")
+```
+
+```{r diag-notes, results = "asis"}
+cat(paste0("- ", model_notes[c("m1_resid", "beta_dharma", "beta_cells", "ceiling")]), sep = "\n")
+```
+
+```{r diag-figures, results = "asis"}
+show_fig(file.path(plot_dir, "90_diag_M1_LMM_residuals.png"),
+         caption = "M1 diagnostics (residuals, Q-Q plots, residuals per cell, random effects).")
+show_fig(file.path(plot_dir, "90_diag_beta_GLMM_DHARMa.png"),
+         caption = "Beta GLMM diagnostics (DHARMa scaled residuals).")
+```
+
+
+# A4 Stimulus spectra and their relation to ratings
+
+```{r stim-read}
+# The stimulus measures (results/stimuli, from analysis/stimulus_spectra.py) do not depend on the ratings; the audio
+# is not in this repository, so these files are the record. The ratings are always taken from `scores`.
+stopifnot("no results/stimuli: run analysis/stimulus_spectra.py (run_all.sh --spectra)" =
+            file.exists(file.path(stim_dir, "stimulus_summary_per_clip.csv")))
+
+st_clip  <- read_csv(file.path(stim_dir, "stimulus_summary_per_clip.csv"), show_col_types = FALSE)
+st_ds    <- read_csv(file.path(stim_dir, "stimulus_summary_per_dataset.csv"), show_col_types = FALSE)
+st_bands <- read_csv(file.path(stim_dir, "stimulus_bands_vs_reference.csv"), show_col_types = FALSE)
+
+clip_means <- scores %>%
+  group_by(dataset = as.character(dataset), clip = as.character(clip), condition = as.character(condition)) %>%
+  summarise(rating = mean(score), .groups = "drop")
+st <- st_clip %>% inner_join(clip_means, by = c("dataset", "clip", "condition"))
+stopifnot(nrow(st) == nrow(st_clip))
+
+# cross-check with the rating columns of the stimulus_spectra.py output (only meaningful for the same data)
+py_rat <- read_csv(file.path(stim_dir, "stimulus_vs_ratings_per_clip.csv"), show_col_types = FALSE)
+rating_check <- py_rat %>% inner_join(clip_means, by = c("dataset", "clip", "condition")) %>%
+  summarise(max_diff = max(abs(rating - rating_mean)))
+
+sm <- function(ds, cond, measure, stat = "mean")
+  st_ds[[stat]][st_ds$dataset == ds & st_ds$condition == ck(cond) & st_ds$measure == measure]
+sc <- function(ds, cond) st %>% filter(dataset == ds, condition == ck(cond)) %>% arrange(clip)
+```
+
+**Method** (`analysis/stimulus_spectra.py`). Each condition's band levels are expressed relative to the hidden reference of its clip. The script measures the level in 1/3-octave bands and averages it over the two ears.[^stim-1] Every stimulus file has the same loudness. The differences therefore describe spectral balance, meaning how energy is spread over frequency, at equal loudness. The report uses three ranges: below 1 kHz, 1-3 kHz and from 3 kHz up. Band means weight each band equally. The spectral distance (`spec_rms`) is the RMS (root-mean-square) level difference over all bands and both ears. It has no perceptual weighting. Band IACC (interaural cross-correlation) measures how alike the left-ear and right-ear signals are in a band. It is the maximum cross-correlation within ±1 ms. The rating columns below come from the final kept set (`results/screening/scores_long.csv`). `r if (rating_check$max_diff < 0.06) sprintf("They match the rating columns of %s to %s points (rounding).", "\x60results/stimuli/stimulus_vs_ratings_per_clip.csv\x60", formatC(rating_check$max_diff, format = "g", digits = 2)) else sprintf("The rating columns of %s were computed at the last run of the acoustic analysis (\x60run_all.sh --spectra\x60), on an earlier export of the data, and differ from them by up to %s points.", "\x60results/stimuli/stimulus_vs_ratings_per_clip.csv\x60", formatC(rating_check$max_diff, format = "g", digits = 2))`
+
+[^stim-1]: The band levels come from a Welch PSD (power spectral density estimate).
+
+```{r stim-dataset-table}
+st_measures <- c(dlevel_lt1k_db = "dL < 1k", dlevel_1k3k_db = "dL 1-3k", dlevel_gt3k_db = "dL >= 3k",
+                 spec_rms_db = "Spectral distance (RMS)", spec_rms_1k3k_db = "RMS 1-3k",
+                 diacc_band_gt3k = "dIACC bands >= 3k")
+st_wide <- st_ds %>%
+  filter(measure %in% names(st_measures)) %>%
+  mutate(measure = factor(st_measures[measure], levels = st_measures)) %>%
+  select(dataset, condition, measure, mean) %>%
+  pivot_wider(names_from = measure, values_from = mean, names_sort = TRUE) %>%
+  left_join(clip_means %>% group_by(dataset, condition) %>% summarise(`Mean rating` = mean(rating), .groups = "drop"),
+            by = c("dataset", "condition")) %>%
+  arrange(factor(dataset, ds_levels), factor(condition, cond_levels)) %>%
+  mutate(Condition = label_cond(condition), .before = 1)
+kb_ds(select(st_wide, -dataset, -condition), st_wide$dataset, digits = 2,
+      caption = "Stimulus measures relative to the hidden reference, mean over the clips of each dataset (dB; dIACC unitless).")
+```
+
+```{r stim-levels}
+p_zhu <- sc("zhu", "P")
+deficit3 <- p_zhu %>% filter(dlevel_gt3k_db <= -3)            # at least 3 dB below the reference from 3 kHz up
+band_mean <- st_bands %>% filter(condition != "reference") %>%
+  group_by(dataset, condition, band_hz) %>% summarise(d = mean(dlevel_db), .groups = "drop")
+deepest <- band_mean %>% filter(dataset == "zhu", condition == ck("P")) %>% slice_min(d, n = 1)
+# the dip: the run of adjacent bands at least 3 dB down around the deepest band; and the mean from 10 kHz up
+p_bands <- band_mean %>% filter(dataset == "zhu", condition == ck("P")) %>% arrange(band_hz)
+dip_run <- function(b, lim = -3) {
+  i <- which.min(b$d); ok <- b$d <= lim
+  if (!ok[i]) return(b[0, ])
+  lo <- i; while (lo > 1 && ok[lo - 1]) lo <- lo - 1
+  hi <- i; while (hi < nrow(b) && ok[hi + 1]) hi <- hi + 1
+  b[lo:hi, ]
+}
+dip <- dip_run(p_bands)
+khz <- function(hz) as.character(hz / 1000)   # nominal band centres: 1, 1.25, ... 5
+hf_mean <- mean(p_bands$d[p_bands$band_hz >= 10000])
+rng <- function(ds, cond, col) range(sc(ds, cond)[[col]])
+rng_txt <- function(ds, cond, col) paste(fs1(rng(ds, cond, col)), collapse = " to ")
+card_closer_1k3k <- sum(sc("zhu", "C")$spec_rms_1k3k_db < p_zhu$spec_rms_1k3k_db)
+spec_rank <- function(ds) st_ds %>% filter(dataset == ds, measure == "spec_rms_db", condition %in% systems) %>%
+  arrange(mean) %>% with(paste(sprintf("%s %s", label_cond(condition), f1(mean, 2)), collapse = " < "))
+iacc_gt3k <- st_bands %>% filter(fc_hz >= 3000) %>%
+  group_by(dataset, condition) %>% summarise(m = mean(iacc), lo = min(iacc), hi = max(iacc), .groups = "drop")
+ia <- function(ds, cond, col = "m") iacc_gt3k[[col]][iacc_gt3k$dataset == ds & iacc_gt3k$condition == ck(cond)]
+# is the order by spectral distance on 3D-MARCo the reverse of the order by mean rating?
+marco_spec_order <- st_ds %>% filter(dataset == "marco", measure == "spec_rms_db", condition %in% systems) %>%
+  arrange(mean) %>% pull(condition)
+marco_rating_order <- st %>% filter(dataset == "marco", condition %in% systems) %>% group_by(condition) %>%
+  summarise(r = mean(rating), .groups = "drop") %>% arrange(desc(r)) %>% pull(condition)
+marco_same_order <- identical(as.character(marco_spec_order), as.character(marco_rating_order))
+```
+
+**Level differences on Zhu.**
+
+- At or above 3 kHz, the proposed method is at least 3 dB below the reference on `r nrow(deficit3)` of `r nrow(p_zhu)` Zhu clips (`r and_list(clip_word(deficit3$clip))`, `r paste(fs1(range(deficit3$dlevel_gt3k_db)), collapse = " to ")` dB). On the other clips the values are `r and_list(sprintf("%s %s dB", clip_word(p_zhu$clip[p_zhu$dlevel_gt3k_db > -3]), fs1(p_zhu$dlevel_gt3k_db[p_zhu$dlevel_gt3k_db > -3])))`.
+- The deficit is deepest in the presence region (the upper midrange). In the mean over clips, `r if (nrow(dip)) sprintf("every band from %s to %s kHz is at least 3 dB below the reference", khz(min(dip$band_hz)), khz(max(dip$band_hz))) else "no band is 3 dB or more below the reference"`. The deepest point is at `r deepest$band_hz` Hz (`r fs1(deepest$d)` dB). The 1-3 kHz mean is `r fs1(sm("zhu", "P", "dlevel_1k3k_db"))` dB (clips `r rng_txt("zhu", "P", "dlevel_1k3k_db")`). From 10 kHz up, the mean level difference is `r fs1(hf_mean)` dB`r if (hf_mean <= -1) ", a smaller treble deficit" else ""`.
+- Zhu U-Net and A2B stay close to the reference. At or above 3 kHz, their clip means are `r rng_txt("zhu", "Z", "dlevel_gt3k_db")` dB (Zhu U-Net) and `r rng_txt("zhu", "A", "dlevel_gt3k_db")` dB (A2B). At 1-3 kHz they are `r rng_txt("zhu", "Z", "dlevel_1k3k_db")` and `r rng_txt("zhu", "A", "dlevel_1k3k_db")` dB.
+- Spectral distance, smallest first, on Zhu: `r spec_rank("zhu")` dB. On 3D-MARCo: `r spec_rank("marco")` dB`r if (marco_same_order) ", the same order as the mean ratings there" else ""`. On 3D-MARCo, Zhu U-Net is `r fs1(sm("marco", "Z", "dlevel_gt3k_db"))` dB relative to the reference at or above 3 kHz.
+
+**Cardioid decode on Zhu.** Overall, it is not spectrally closer to the reference than the proposed method (RMS `r f1(sm("zhu", "C", "spec_rms_db"), 2)` vs `r f1(sm("zhu", "P", "spec_rms_db"), 2)` dB). Its errors lie outside 1-3 kHz: below 1 kHz (RMS `r f1(sm("zhu", "C", "spec_rms_lt1k_db"), 2)` vs `r f1(sm("zhu", "P", "spec_rms_lt1k_db"), 2)` dB) and above 3 kHz. In the 1-3 kHz range, however, it is closer to the reference than the proposed method on `r card_closer_1k3k` of `r nrow(p_zhu)` clips (mean level `r fs1(sm("zhu", "C", "dlevel_1k3k_db"))` dB).
+
+**Interaural coherence.** All values in this paragraph are for the bands from 3 kHz up, averaged over bands and clips. The IACC of the reference recordings is `r f1(ia("zhu", "R"), 2)` on Zhu and `r f1(ia("marco", "R"), 2)` on 3D-MARCo. For the proposed method it is `r f1(ia("zhu", "P"), 2)` and `r f1(ia("marco", "P"), 2)`. For Zhu U-Net it is `r f1(ia("zhu", "Z"), 2)` and `r f1(ia("marco", "Z"), 2)`, and for A2B `r f1(ia("zhu", "A"), 2)` and `r f1(ia("marco", "A"), 2)`. As a mean change per clip on Zhu, the proposed method raises IACC by `r fs1(sm("zhu", "P", "diacc_band_gt3k"), 2)` and Zhu U-Net by `r fs1(sm("zhu", "Z", "diacc_band_gt3k"), 2)`. A2B raises it by `r fs1(sm("zhu", "A", "diacc_band_gt3k"), 2)`. On 3D-MARCo the changes are `r fs1(sm("marco", "P", "diacc_band_gt3k"), 2)`, `r fs1(sm("marco", "Z", "diacc_band_gt3k"), 2)` and `r fs1(sm("marco", "A", "diacc_band_gt3k"), 2)`, in the same order.
+
+```{r fig-stim, results = "asis"}
+show_fig(file.path(stim_dir, "stimulus_level_difference.png"), caption = sprintf(paste(
+  "Level difference relative to the hidden reference per 1/3-octave band (mean of both ears). Thin lines: individual",
+  "clips; thick lines: mean over the %d clips of each dataset; grey band: +-2 dB; dotted lines: 1 and 3 kHz.",
+  "Drawn by stimulus_spectra.py."), n_distinct(st$clip[st$dataset == "zhu"])))
+```
+
+**Relation to the ratings (exploratory).** The table below gives Spearman correlations (correlations of ranks) between ratings and two stimulus measures. Each point is the mean rating of one clip in one condition (clip x condition means). Points that share a clip or listeners are not independent. The tests are also not corrected for multiplicity, that is, for running many tests at once. For these reasons the table is descriptive.[^stim-2]
+
+[^stim-2]: The p-values are exact permutation p-values for n <= 8, and use a t approximation otherwise.
+
+```{r spearman}
+# all permutations of 1..n (n <= 8: at most 40320 rows), for the exact permutation p of Spearman's rho
+perms <- function(n) {
+  if (n == 1) return(matrix(1L))
+  p <- perms(n - 1)
+  do.call(rbind, lapply(seq_len(n), function(i) cbind(i, p + (p >= i))))
+}
+spearman <- function(x, y) {
+  n <- length(x); rx <- rank(x); ry <- rank(y); rho <- cor(rx, ry)
+  if (n <= 8) {
+    null <- apply(perms(n), 1, function(i) cor(rx, ry[i]))
+    p <- mean(abs(null) >= abs(rho) - 1e-12); method <- "exact permutation"
+  } else {
+    p <- 2 * pt(-abs(rho * sqrt((n - 2) / (1 - rho^2))), n - 2); method <- "t approximation"
+  }
+  tibble(n = n, rho = rho, p = p, method = method)
+}
+non_ref <- setdiff(cond_levels, "reference")
+sets <- c(setNames(list(non_ref, setdiff(non_ref, "anchor_lp3500")),
+                   c(sprintf("All %d non-reference conditions", length(non_ref)), "Without the LP anchor")),
+          setNames(as.list(non_ref), paste("Within:", label_cond(non_ref))))
+sp_one <- function(predictor, set, ds) {
+  d <- st %>% filter(condition %in% sets[[set]], ds == "pooled" | dataset == ds)
+  spearman(d[[predictor]], d$rating)
+}
+sp_grid <- expand_grid(predictor = c("spec_rms_db", "dlevel_gt3k_db"), set = names(sets),
+                       dataset = c("zhu", "marco", "pooled")) %>%
+  filter(!(startsWith(set, "Within") & dataset == "pooled"))   # as in the Python file: no pooled within-condition rows
+sp_tab <- bind_cols(sp_grid, bind_rows(Map(sp_one, sp_grid$predictor, sp_grid$set, sp_grid$dataset)))
+
+sp_tab %>%
+  mutate(cell = sprintf("%.2f (p %s, n %d)", rho, ifelse(p < 0.001, "< 0.001", sprintf("= %.3f", p)), n),
+         dataset = factor(c(zhu = "Zhu", marco = "3D-MARCo", pooled = "Pooled")[dataset], c("Zhu", "3D-MARCo", "Pooled")),
+         Predictor = c(spec_rms_db = "Spectral distance (RMS)", dlevel_gt3k_db = "Level >= 3 kHz")[predictor]) %>%
+  select(Predictor, Conditions = set, dataset, cell) %>%
+  pivot_wider(names_from = dataset, values_from = cell, values_fill = "") %>%
+  kb(caption = "Spearman correlation of mean rating with stimulus measures (clip x condition means).")
+
+# paired: on Zhu, does the rating advantage of proposed over Zhu U-Net follow its spectral disadvantage?
+pz <- st %>% filter(dataset == "zhu", condition %in% ck(c("P", "Z"))) %>%
+  select(clip, condition, rating, spec_rms_db) %>%
+  pivot_wider(names_from = condition, values_from = c(rating, spec_rms_db))
+pz_sp <- with(pz, spearman(spec_rms_db_proposed_crm_v2 - spec_rms_db_zhu2022, rating_proposed_crm_v2 - rating_zhu2022))
+spx <- function(pred, set, ds) sp_tab %>% filter(predictor == pred, set == !!set, dataset == ds)
+```
+
+- Across conditions, a larger spectral distance goes with a `r if (spx("spec_rms_db", names(sets)[1], "zhu")$rho < 0 && spx("spec_rms_db", names(sets)[1], "marco")$rho < 0) "lower" else if (spx("spec_rms_db", names(sets)[1], "zhu")$rho > 0 && spx("spec_rms_db", names(sets)[1], "marco")$rho > 0) "higher" else "lower or higher"` rating (rho = `r f1(spx("spec_rms_db", names(sets)[1], "zhu")$rho, 2)` on Zhu and `r f1(spx("spec_rms_db", names(sets)[1], "marco")$rho, 2)` on 3D-MARCo). Without the LP anchor, the values are `r f1(spx("spec_rms_db", names(sets)[2], "zhu")$rho, 2)` and `r f1(spx("spec_rms_db", names(sets)[2], "marco")$rho, 2)`.
+- The paired comparison uses the `r pz_sp$n` Zhu clips. For each clip, it takes the rating difference between the proposed method and Zhu U-Net, and their difference in spectral distance. The correlation between the two is rho = `r f1(pz_sp$rho, 2)` (`r pz_sp$method` p `r p_txt(pz_sp$p)`). With `r pz_sp$n` clips, this correlation is descriptive.
+
