@@ -1,5 +1,4 @@
-<!-- [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.XXXXXXXX-blue.svg)](https://doi.org/10.5281/zenodo.XXXXXXXX) (add after the Zenodo release) -->
-[![R](https://img.shields.io/badge/R-4.4.1-blue.svg)]() [![lme4](https://img.shields.io/badge/lme4-1.1-blue.svg)]() [![lmerTest](https://img.shields.io/badge/lmerTest-3.1-blue.svg)]() [![glmmTMB](https://img.shields.io/badge/glmmTMB-1.1-blue.svg)]() [![emmeans](https://img.shields.io/badge/emmeans-2.0-blue.svg)]() [![DHARMa](https://img.shields.io/badge/DHARMa-0.4-blue.svg)]() [![Python](https://img.shields.io/badge/Python-3.9-blue.svg)]() [![SciPy](https://img.shields.io/badge/SciPy-1.13-blue.svg)]() [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24559330-blue.svg)](https://doi.org/10.5281/zenodo.24559330) [![R](https://img.shields.io/badge/R-4.4.1-blue.svg)]() [![lme4](https://img.shields.io/badge/lme4-1.1-blue.svg)]() [![lmerTest](https://img.shields.io/badge/lmerTest-3.1-blue.svg)]() [![glmmTMB](https://img.shields.io/badge/glmmTMB-1.1-blue.svg)]() [![emmeans](https://img.shields.io/badge/emmeans-2.0-blue.svg)]() [![DHARMa](https://img.shields.io/badge/DHARMa-0.4-blue.svg)]() [![Python](https://img.shields.io/badge/Python-3.9-blue.svg)]() [![SciPy](https://img.shields.io/badge/SciPy-1.13-blue.svg)]() [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 # FOA-to-Binaural Listening Test (JAES) - Supplementary Materials
 
@@ -8,6 +7,8 @@ Supplementary materials for the paper:
 ***"Perceptual Evaluation of Neural Ambisonics-to-Binaural Renderers, Including a Complex Ratio Mask Model"***  
 Bartłomiej Mróz\* · Szymon Zaporowski\* · *Journal of the Audio Engineering Society* [in preparation]  
 \* Both authors contributed equally to this work.
+
+Archived on Zenodo: the release used for the paper is v1.0.0, [doi:10.5281/zenodo.24559331](https://doi.org/10.5281/zenodo.24559331); the badge DOI always resolves to the latest version.
 
 The paper extends the AVARIG 2026 paper [*"Complex Ratio Mask Ambisonics-to-Binaural Rendering with Intensity Vector Features and Perceptual Multi-Objective Optimization"*](https://aes.org/publications/elibrary-page/?id=23351)
 (Zaporowski & Mróz) with a MUSHRA listening test.
